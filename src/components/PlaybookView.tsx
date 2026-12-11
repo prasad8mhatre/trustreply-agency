@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { OUTREACH_TEMPLATES, PLAYBOOK_TASKS } from '../data/playbook';
 
-const STORAGE_KEY = 'trustreply_playbook_completed_v1';
+const STORAGE_KEY = 'attesto_playbook_completed_v1';
 
 export const PlaybookView: React.FC = () => {
   const [completedIds, setCompletedIds] = useState<string[]>(() => {
@@ -70,9 +70,9 @@ export const PlaybookView: React.FC = () => {
   const annualQuests = questsPerQuarter * 4;
   const engHoursSavedPerYear = Math.round(annualQuests * engHoursPerQuest * 0.85);
   const engCostSaved = engHoursSavedPerYear * engHourlyRate;
-  const trustReplyAnnualCost = 1800 * 12; // Growth Retainer benchmark
-  const netSavings = engCostSaved - trustReplyAnnualCost;
-  const roiMultiple = (engCostSaved / trustReplyAnnualCost).toFixed(1);
+  const attestoAnnualCost = 1800 * 12; // Growth Retainer benchmark
+  const netSavings = engCostSaved - attestoAnnualCost;
+  const roiMultiple = (engCostSaved / attestoAnnualCost).toFixed(1);
   const totalDealDaysSaved = annualQuests * Math.max(1, dealDelayDays - 1);
   const quarterlyArrAccelerated = Math.round(questsPerQuarter * avgAcv);
 

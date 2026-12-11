@@ -9,10 +9,10 @@ import { WorkbenchView } from './components/WorkbenchView';
 import { PlaybookView } from './components/PlaybookView';
 import { AuditModal } from './components/AuditModal';
 
-const LS_POLICIES = 'trustreply_policies_v1';
-const LS_ITEMS = 'trustreply_questionnaire_v1';
-const LS_AUDITS = 'trustreply_audit_requests_v1';
-const LS_API = 'trustreply_api_settings_v1';
+const LS_POLICIES = 'attesto_policies_v1';
+const LS_ITEMS = 'attesto_questionnaire_v1';
+const LS_AUDITS = 'attesto_audit_requests_v1';
+const LS_API = 'attesto_api_settings_v1';
 
 export function App() {
   const [activeView, setActiveView] = useState<AppView>('landing');
@@ -143,7 +143,7 @@ export function App() {
       <footer className="no-print border-t border-slate-800/80 py-6 bg-[#060911]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-300">TrustReply</span>
+            <span className="font-semibold text-slate-300">Attesto</span>
             <span>•</span>
             <span>AI-Native Security Questionnaire & Vendor Due Diligence Agency</span>
           </div>

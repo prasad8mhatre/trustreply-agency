@@ -33,7 +33,7 @@ export async function enhanceAnswerWithLLM(
       'Content-Type': 'application/json',
       Authorization: `Bearer ${settings.apiKey.trim()}`,
       ...(settings.provider === 'openrouter'
-        ? { 'HTTP-Referer': window.location.origin, 'X-Title': 'TrustReply Workbench' }
+        ? { 'HTTP-Referer': window.location.origin, 'X-Title': 'Attesto Workbench' }
         : {}),
     },
     body: JSON.stringify({
@@ -44,7 +44,7 @@ export async function enhanceAnswerWithLLM(
         {
           role: 'system',
           content:
-            'You are a senior GRC & Security Compliance Lead at TrustReply. Write concise, audit-ready, truthful enterprise security questionnaire responses grounded ONLY in the provided Policy Vault excerpts. Cite the exact policy title and version. Never invent controls not present in the excerpts.',
+            'You are a senior GRC & Security Compliance Lead at Attesto. Write concise, audit-ready, truthful enterprise security questionnaire responses grounded ONLY in the provided Policy Vault excerpts. Cite the exact policy title and version. Never invent controls not present in the excerpts.',
         },
         {
           role: 'user',

@@ -32,8 +32,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       badge: '01 / PARSE',
       title: 'Parse any vendor questionnaire like a senior GRC analyst.',
       description:
-        'TrustReply ingests multi-tab SIG Lite, CAIQ v4, HECVAT, and custom Excel/CSV security spreadsheets—preserving row IDs, conditional sub-questions, and compliance domains with zero manual copy-pasting.',
-      snippet: `$ trustreply ingest --file sig_lite_2026.csv\n✓ Parsed 148 controls across 12 domains\n✓ Detected 14 conditional follow-ups\n✓ Ready for Policy Vault retrieval`,
+        'Attesto ingests multi-tab SIG Lite, CAIQ v4, HECVAT, and custom Excel/CSV security spreadsheets—preserving row IDs, conditional sub-questions, and compliance domains with zero manual copy-pasting.',
+      snippet: `$ attesto ingest --file sig_lite_2026.csv\n✓ Parsed 148 controls across 12 domains\n✓ Detected 14 conditional follow-ups\n✓ Ready for Policy Vault retrieval`,
       icon: FileSearch,
     },
     match: {
@@ -73,7 +73,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
         'Clear 300-question SIG Lite, CAIQ, and HIPAA/BAA security reviews without pulling your CTO or Lead Engineer off product sprints. Built for Seed–Series B SaaS teams selling up-market.',
       frameworks: ['SOC 2 Type II', 'SIG Lite / Core', 'HIPAA / HITECH', 'CCPA / CPRA'],
       quote:
-        'TrustReply cleared a 220-question Fortune 100 security spreadsheet in 19 hours—our AE closed the $85k ARR contract the same week.',
+        'Attesto cleared a 220-question Fortune 100 security spreadsheet in 19 hours—our AE closed the $85k ARR contract the same week.',
       author: 'VP of Sales, Series A B2B SaaS (San Francisco)',
     },
     EMEA: {
@@ -93,7 +93,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
         'Meet UAE Personal Data Protection Law (PDPL), Abu Dhabi ADHICS healthcare standards, and Dubai DESC cloud requirements with audit-ready documentation that satisfies local procurement boards.',
       frameworks: ['UAE PDPL (Law 45/2021)', 'ADHICS Healthcare', 'SAMA CSF', 'DESC Cloud'],
       quote:
-        'We used to lose weeks translating our global SOC 2 controls into UAE PDPL & DESC tender formats. TrustReply handles every tender questionnaire overnight.',
+        'We used to lose weeks translating our global SOC 2 controls into UAE PDPL & DESC tender formats. Attesto handles every tender questionnaire overnight.',
       author: 'Enterprise Partnerships Lead, Cloud SaaS (Dubai)',
     },
     APAC: {
@@ -103,7 +103,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
         'Comply with Singapore MAS TRM, PDPA, and Australia APRA/Essential Eight vendor assessments while selling into global enterprise accounts across time zones.',
       frameworks: ['Singapore PDPA', 'MAS TRM', 'Australia APRA', 'ISO 27017/27018'],
       quote:
-        'Our 25-person engineering team in Bengaluru had no dedicated GRC hire. TrustReply became our overnight security desk for US and Singapore enterprise deals.',
+        'Our 25-person engineering team in Bengaluru had no dedicated GRC hire. Attesto became our overnight security desk for US and Singapore enterprise deals.',
       author: 'Co-Founder & CTO, Developer Tools Startup (Singapore)',
     },
   };
@@ -201,7 +201,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
               NEW
             </span>
             <span>
-              Introducing <strong className="text-white">TrustReply Engine</strong>: parse, cite, and sign off SIG, CAIQ &amp; SOC 2 questionnaires in 24 hours
+              Introducing <strong className="text-white">Attesto Engine</strong>: parse, cite, and sign off SIG, CAIQ &amp; SOC 2 questionnaires in 24 hours
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
           </button>
@@ -265,7 +265,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           <div className="mt-14 max-w-5xl mx-auto rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/95 to-emerald-950/30 border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
-                Introducing TrustReply Workbench
+                Introducing Attesto Workbench
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white">
                 Ingest, cite, verify, and export .csv, .xlsx &amp; .pdf questionnaires
@@ -349,7 +349,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             <div className="rounded-xl bg-[#05080F] border border-slate-800 p-4 font-mono text-xs text-emerald-300 whitespace-pre-wrap leading-relaxed">
               <div className="flex items-center gap-2 text-slate-500 mb-2 pb-2 border-b border-slate-800/80">
                 <Terminal className="w-3.5 h-3.5" />
-                <span>trustreply-pipeline</span>
+                <span>attesto-pipeline</span>
               </div>
               {activeCap.snippet}
             </div>

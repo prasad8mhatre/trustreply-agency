@@ -5,7 +5,7 @@ export const PLAYBOOK_TASKS: PlaybookTask[] = [
     id: 'd1-vault',
     day: 'Day 1',
     phase: 'Foundation & Proof',
-    title: 'Package a 15-question SIG Lite sample in TrustReply Workbench',
+    title: 'Package a 15-question SIG Lite sample in Attesto Workbench',
     detail:
       'Load your flagship demo workspace with 8 core policies (SOC 2, ISO 27001, GDPR, UAE PDPL) and export a clean Executive Sign-Off PDF as your proof asset.',
     metric: '1 PDF Proof Asset',
@@ -149,7 +149,7 @@ Saw you’re scaling enterprise sales at {{Company}} — congrats on the momentu
 
 Quick question: how many engineering hours (and deal days) are your AEs losing right now when a prospect drops a 150-row SIG Lite or CAIQ security spreadsheet on you?
 
-At TrustReply, we pair an AI Policy Retrieval engine with human GRC sign-off to turn around complete, citation-backed security questionnaires in 24 hours instead of 3 weeks.
+At Attesto, we pair an AI Policy Retrieval engine with human GRC sign-off to turn around complete, citation-backed security questionnaires in 24 hours instead of 3 weeks.
 
 To prove it, send me the next questionnaire sitting in your pipeline (or a 10-question sample) plus your security docs — we’ll return the first 10 questions fully answered, cited, and GRC-reviewed in 24 hours for free.
 
@@ -157,7 +157,7 @@ Open to testing us on one live deal this week?
 
 Best,
 {{YourName}}
-TrustReply — AI-Native Security Due Diligence`,
+Attesto — AI-Native Security Due Diligence`,
   },
   {
     id: 'linkedin',
@@ -167,7 +167,7 @@ TrustReply — AI-Native Security Due Diligence`,
 
 Most teams I speak with burn 15–20 hours of senior engineering time per SIG/CAIQ questionnaire (and still wait 2–3 weeks to get it back to procurement).
 
-We built TrustReply to clear enterprise security questionnaires in 24 hours: 80% AI retrieval against your exact policies + 20% human GRC review & sign-off.
+We built Attesto to clear enterprise security questionnaires in 24 hours: 80% AI retrieval against your exact policies + 20% human GRC review & sign-off.
 
 Happy to clear the first 10 questions of your next live questionnaire for free as a 24h benchmark. Want me to send over a sample Executive Sign-Off PDF?`,
   },

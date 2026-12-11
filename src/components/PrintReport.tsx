@@ -18,7 +18,7 @@ export const PrintReport: React.FC<PrintReportProps> = ({ items, reviewerName })
       <div className="border-b-2 border-slate-900 pb-4 mb-6 flex items-start justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            TrustReply — Executive Security Questionnaire Sign-Off
+            Attesto — Executive Security Questionnaire Sign-Off
           </h1>
           <p className="text-xs text-slate-600 mt-1">
             AI-Assisted Policy Retrieval + Human GRC Verification Report

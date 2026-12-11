@@ -226,7 +226,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `trustreply-questionnaire-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `attesto-questionnaire-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -766,7 +766,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                   className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Stored locally in your browser only. Never sent to any TrustReply server.
+                  Stored locally in your browser only. Never sent to any Attesto server.
                 </p>
               </div>
 
