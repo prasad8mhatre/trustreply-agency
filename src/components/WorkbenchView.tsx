@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Play,
   Upload,
@@ -43,6 +43,20 @@ interface WorkbenchViewProps {
 type FilterTab = 'all' | 'needs_review' | 'approved' | 'gaps';
 type WorkbenchTab = 'questionnaire' | 'vault';
 
+const ENGAGEMENT_META_KEY = 'attesto_engagement_meta_v1';
+
+interface EngagementMeta {
+  clientCompany: string;
+  reviewerName: string;
+  engagementRef: string;
+}
+
+const DEFAULT_ENGAGEMENT_META: EngagementMeta = {
+  clientCompany: 'Acme Cloud Inc.',
+  reviewerName: 'A. Vance (GRC Lead)',
+  engagementRef: 'NDA-2026-SIG-041',
+};
+
 export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
   policies,
   onSetPolicies,
@@ -54,7 +68,29 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
   const [activeTab, setActiveTab] = useState<WorkbenchTab>('questionnaire');
   const [filterTab, setFilterTab] = useState<FilterTab>('all');
   const [search, setSearch] = useState('');
-  const [reviewerName, setReviewerName] = useState('A. Vance (GRC Lead)');
+  const [engagementMeta, setEngagementMeta] = useState<EngagementMeta>(() => {
+    try {
+      const saved = localStorage.getItem(ENGAGEMENT_META_KEY);
+      if (saved) {
+        return { ...DEFAULT_ENGAGEMENT_META, ...JSON.parse(saved) };
+      }
+    } catch {
+      // ignore storage read errors
+    }
+    return DEFAULT_ENGAGEMENT_META;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(ENGAGEMENT_META_KEY, JSON.stringify(engagementMeta));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [engagementMeta]);
+
+  const { clientCompany, reviewerName, engagementRef } = engagementMeta;
+  const setReviewerName = (name: string) =>
+    setEngagementMeta((prev) => ({ ...prev, reviewerName: name }));
   const [highlightedPolicyId, setHighlightedPolicyId] = useState<string | null>(null);
 
   const [showPasteModal, setShowPasteModal] = useState(false);
@@ -221,17 +257,26 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
   };
 
   const handleDownloadCSV = () => {
-    const csv = exportQuestionnaireCSV(items);
+    const csv = exportQuestionnaireCSV(items, {
+      clientCompany,
+      reviewerName,
+      engagementRef,
+    });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `attesto-questionnaire-${new Date().toISOString().slice(0, 10)}.csv`;
+    const slug = clientCompany
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+    a.download = `attesto-${slug || 'questionnaire'}-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('ok', 'Downloaded completed CSV with citations & sign-off metadata.');
+    showToast('ok', 'Downloaded completed CSV with engagement & sign-off metadata.');
   };
 
   const handleJumpToPolicy = (policyId: string) => {
@@ -266,7 +311,12 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
 
   return (
     <>
-      <PrintReport items={items} reviewerName={reviewerName} />
+      <PrintReport
+        items={items}
+        reviewerName={reviewerName}
+        clientCompany={clientCompany}
+        engagementRef={engagementRef}
+      />
 
       <div className="no-print max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Toast */}
@@ -346,6 +396,60 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                 <span className="w-2 h-2 rounded-full bg-emerald-600" />
               )}
             </button>
+          </div>
+        </div>
+
+        {/* Engagement & Sign-Off Bar */}
+        <div className="p-4 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266] font-semibold">
+              Engagement &amp; Sign-Off Accountability
+            </span>
+            <span className="text-[11px] font-mono text-emerald-700">
+              Persisted to CSV &amp; Executive PDF
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label className="block text-[11px] font-mono text-[#5E6266] mb-1">
+                Client Company
+              </label>
+              <input
+                type="text"
+                value={clientCompany}
+                onChange={(e) =>
+                  setEngagementMeta((prev) => ({ ...prev, clientCompany: e.target.value }))
+                }
+                placeholder="e.g. Acme Cloud Inc."
+                className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] text-xs sm:text-sm text-[#111315] focus:outline-none focus:border-[#111315] focus:bg-white"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-mono text-[#5E6266] mb-1">
+                GRC Reviewer / Sign-Off Lead
+              </label>
+              <input
+                type="text"
+                value={reviewerName}
+                onChange={(e) => setReviewerName(e.target.value)}
+                placeholder="e.g. A. Vance (GRC Lead)"
+                className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] text-xs sm:text-sm text-[#111315] focus:outline-none focus:border-[#111315] focus:bg-white"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-mono text-[#5E6266] mb-1">
+                Engagement / NDA Ref
+              </label>
+              <input
+                type="text"
+                value={engagementRef}
+                onChange={(e) =>
+                  setEngagementMeta((prev) => ({ ...prev, engagementRef: e.target.value }))
+                }
+                placeholder="e.g. NDA-2026-SIG-041"
+                className="w-full px-3 py-1.5 rounded-lg bg-[#FAFAFA] border border-[#E5E7EB] text-xs sm:text-sm text-[#111315] font-mono focus:outline-none focus:border-[#111315] focus:bg-white"
+              />
+            </div>
           </div>
         </div>
 

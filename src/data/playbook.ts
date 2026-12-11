@@ -142,22 +142,22 @@ export const OUTREACH_TEMPLATES: OutreachTemplate[] = [
     id: 'email',
     label: 'Cold Email',
     targetPersona: 'VP of Sales / Founder (Series A–B SaaS)',
-    subject: 'Clearing your next enterprise security questionnaire in 24h',
+    subject: 'Completed, GRC-signed security questionnaires in 24h (zero eng time)',
     body: `Hi {{FirstName}},
 
 Saw you’re scaling enterprise sales at {{Company}} — congrats on the momentum.
 
-Quick question: how many engineering hours (and deal days) are your AEs losing right now when a prospect drops a 150-row SIG Lite or CAIQ security spreadsheet on you?
+Quick question: how many engineering hours (and deal days) are your AEs losing right now when a buyer drops a 150-row SIG Lite or CAIQ security spreadsheet on you?
 
-At Attesto, we pair an AI Policy Retrieval engine with human GRC sign-off to turn around complete, citation-backed security questionnaires in 24 hours instead of 3 weeks.
+At Attesto, we are a done-for-you security questionnaire agency: we deliver completed, policy-cited, human GRC-signed questionnaires (final CSV/XLSX + Executive Sign-Off PDF) in 24 hours instead of 3 weeks—with zero engineering lift on your side.
 
-To prove it, send me the next questionnaire sitting in your pipeline (or a 10-question sample) plus your security docs — we’ll return the first 10 questions fully answered, cited, and GRC-reviewed in 24 hours for free.
+To prove the quality with zero risk, send me the next questionnaire sitting in your pipeline plus your security docs — we’ll return the first 10 questions fully answered, cited, and GRC-signed in 24 hours for free.
 
 Open to testing us on one live deal this week?
 
 Best,
 {{YourName}}
-Attesto — AI-Native Security Due Diligence`,
+Attesto — Security Due Diligence Agency`,
   },
   {
     id: 'linkedin',
@@ -165,25 +165,25 @@ Attesto — AI-Native Security Due Diligence`,
     targetPersona: 'Head of Security / RevOps / Founding AE',
     body: `Hey {{FirstName}} — noticed {{Company}} is moving upmarket into enterprise deals.
 
-Most teams I speak with burn 15–20 hours of senior engineering time per SIG/CAIQ questionnaire (and still wait 2–3 weeks to get it back to procurement).
+Most teams I speak with burn 15–20 hours of senior engineering time per SIG/CAIQ questionnaire (and still wait 2–3 weeks to get a signed package back to procurement).
 
-We built Attesto to clear enterprise security questionnaires in 24 hours: 80% AI retrieval against your exact policies + 20% human GRC review & sign-off.
+At Attesto, we handle the entire deliverable end-to-end: you send the spreadsheet and your security docs, and within 24 hours we return a completed, policy-cited workbook + human GRC-signed Executive PDF ready to send to your buyer.
 
-Happy to clear the first 10 questions of your next live questionnaire for free as a 24h benchmark. Want me to send over a sample Executive Sign-Off PDF?`,
+Happy to run a zero-risk 10-question free audit on your next live questionnaire as a 24h benchmark. Want me to send over a redacted sample Sign-Off PDF?`,
   },
   {
     id: 'upwork',
     label: 'Upwork / GRC Proposal',
     targetPersona: 'SaaS Buyers Posting SIG / CAIQ / Vendor Assessment Jobs',
-    subject: '24-Hour SIG / CAIQ Questionnaire Turnaround (AI Retrieval + Human GRC Sign-Off)',
-    body: `Hi there — I can complete your security questionnaire within 24 hours with full policy citations and human GRC quality assurance.
+    subject: '24-Hour Completed & GRC-Signed SIG / CAIQ Deliverable (Zero-Risk 10-Q Free Audit)',
+    body: `Hi there — I will deliver your completed, policy-cited, and human GRC-signed security questionnaire within 24 hours so your deal moves straight through procurement.
 
-How we execute this cleanly:
-1. Policy Ingestion: I map your existing SOC 2 / ISO 27001 / Trust Center / internal security policies into our structured Policy Vault.
-2. AI-Assisted Drafting & Scoring: Every question is matched against your exact controls with a 0–100% confidence score so nothing is hallucinated or overstated.
-3. Human GRC Sign-Off: I personally review, edit, and flag any genuine control gaps with compliant mitigation language before returning the final CSV/Excel + Executive Sign-Off PDF.
+What you receive (finished deliverable, not a DIY tool):
+1. Policy Vault Mapping: We ingest your SOC 2 / ISO 27001 / Trust Center / internal policies into an isolated Policy Vault under NDA.
+2. Verified & Cited Responses: Every control question is answered against your exact documentation with confidence scoring and section citations—zero guesswork or overstatement.
+3. Human GRC Sign-Off Package: A dedicated GRC Lead reviews every line, drafts compliant mitigation language for any genuine gaps, and signs off on the final CSV/Excel + Executive Sign-Off PDF.
 
-I can turn around a 10-question sample within 12 hours to confirm tone and accuracy before we lock the full scope ($750 flat for up to 150 questions).
+Zero-risk 10-question free audit: Share your sheet and security docs and I will return the first 10 questions completed, cited, and signed off within 24 hours at no cost before we lock the full scope ($750 flat for up to 150 questions).
 
 Happy to jump on a quick 10-minute call or start immediately once you share the sheet.`,
   },

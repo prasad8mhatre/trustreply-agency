@@ -249,6 +249,15 @@ export const PlaybookView: React.FC = () => {
               </p>
             </div>
           </div>
+
+          <div className="p-3.5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] text-xs text-[#5E6266] leading-relaxed">
+            <span className="font-mono font-semibold text-[#111315] uppercase tracking-wider text-[11px]">
+              Agency Unit Economics:
+            </span>{' '}
+            Priced for <strong className="text-[#111315]">35–45% net agency margin</strong> after
+            senior GRC Lead review, gap-mitigation drafting, and account QA—delivering finished,
+            signed-off outcomes rather than unverified software outputs.
+          </div>
         </div>
 
         {/* Outreach Templates */}

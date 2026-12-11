@@ -90,11 +90,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
           <button
             onClick={() => onOpenAuditModal('Free 10-Question Audit')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#181A1C] hover:bg-black text-white transition-all shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#181A1C] hover:bg-black text-white shadow-sm active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/40"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Free 10-Q Audit</span>
-            <span className="sm:hidden">Audit</span>
+            <span className="hidden sm:inline">Request Free 10-Q Audit</span>
+            <span className="sm:hidden">10-Q Audit</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>

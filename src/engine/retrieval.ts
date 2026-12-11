@@ -339,8 +339,17 @@ function escapeCsvCell(value: string): string {
   return `"${safe}"`;
 }
 
-export function exportQuestionnaireCSV(items: QuestionnaireItem[]): string {
+export interface ExportMeta {
+  clientCompany?: string;
+  reviewerName?: string;
+  engagementRef?: string;
+}
+
+export function exportQuestionnaireCSV(items: QuestionnaireItem[], meta?: ExportMeta): string {
   const headers = [
+    'Client Company',
+    'Engagement / NDA Ref',
+    'GRC Reviewer',
     'ID',
     'Domain',
     'Framework Ref',
@@ -355,6 +364,9 @@ export function exportQuestionnaireCSV(items: QuestionnaireItem[]): string {
   ];
 
   const rows = items.map((item) => [
+    meta?.clientCompany ?? '',
+    meta?.engagementRef ?? '',
+    meta?.reviewerName ?? '',
     item.id,
     item.domain,
     item.frameworkRef ?? '',

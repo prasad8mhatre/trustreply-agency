@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  ShieldCheck,
   ArrowRight,
   Sparkles,
   FileSearch,
@@ -9,11 +8,7 @@ import {
   CheckCircle2,
   Globe2,
   Check,
-  Clock,
-  Lock,
-  Layers,
   Terminal,
-  Quote,
 } from 'lucide-react';
 import { AppView } from '../types';
 
@@ -72,9 +67,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       description:
         'Clear 300-question SIG Lite, CAIQ, and HIPAA/BAA security reviews without pulling your CTO or Lead Engineer off product sprints. Built for Seed–Series B SaaS teams selling up-market.',
       frameworks: ['SOC 2 Type II', 'SIG Lite / Core', 'HIPAA / HITECH', 'CCPA / CPRA'],
-      quote:
-        'Attesto cleared a 220-question Fortune 100 security spreadsheet in 19 hours—our AE closed the $85k ARR contract the same week.',
-      author: 'VP of Sales, Series A B2B SaaS (San Francisco)',
+      deliverable: {
+        input: 'SIG Lite / CAIQ v4 (.xlsx/.csv) + SOC 2 Type II & internal policies',
+        output: 'Completed spreadsheet + cited Executive Sign-Off PDF + gap mitigations',
+        turnaround: '24-hour guaranteed SLA (12h priority on Scale)',
+        signOff: 'Named US/AMER GRC Lead signs off every control & mitigation note',
+      },
     },
     EMEA: {
       tab: 'EMEA Enterprise',
@@ -82,9 +80,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       description:
         'Navigate European enterprise due diligence with accurate Art. 28 DPA responses, Standard Contractual Clauses (SCCs), EU data-residency attestations, and DORA operational resilience mapping.',
       frameworks: ['GDPR Art. 28 / 33', 'ISO/IEC 27001:2022', 'DORA', 'UK Addendum'],
-      quote:
-        'Enterprise buyers in Germany and the UK reject vague AI fluff. Having cited ISO 27001 controls with human sign-off cut our security review cycle from 3 weeks to 1 day.',
-      author: 'Head of Operations, FinTech Infrastructure (London)',
+      deliverable: {
+        input: 'EU buyer DORA / GDPR Art. 28 workbook + ISO 27001 SoA & DPA',
+        output: 'Mapped control responses with SCC/residency citations + Sign-Off PDF',
+        turnaround: '24-hour guaranteed SLA aligned to GMT/CET business hours',
+        signOff: 'Human GRC specialist verifies GDPR & ISO 27001:2022 alignment',
+      },
     },
     UAE: {
       tab: 'UAE & GCC',
@@ -92,9 +93,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       description:
         'Meet UAE Personal Data Protection Law (PDPL), Abu Dhabi ADHICS healthcare standards, and Dubai DESC cloud requirements with audit-ready documentation that satisfies local procurement boards.',
       frameworks: ['UAE PDPL (Law 45/2021)', 'ADHICS Healthcare', 'SAMA CSF', 'DESC Cloud'],
-      quote:
-        'We used to lose weeks translating our global SOC 2 controls into UAE PDPL & DESC tender formats. Attesto handles every tender questionnaire overnight.',
-      author: 'Enterprise Partnerships Lead, Cloud SaaS (Dubai)',
+      deliverable: {
+        input: 'GCC tender security matrix + global SOC 2 / ISO 27001 documentation',
+        output: 'UAE PDPL / ADHICS / DESC-mapped workbook + Executive Sign-Off PDF',
+        turnaround: '24-hour guaranteed SLA across Gulf Standard Time (GST)',
+        signOff: 'GRC Lead reviews regional residency & regulatory clauses line-by-line',
+      },
     },
     APAC: {
       tab: 'APAC Exporters',
@@ -102,9 +106,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       description:
         'Comply with Singapore MAS TRM, PDPA, and Australia APRA/Essential Eight vendor assessments while selling into global enterprise accounts across time zones.',
       frameworks: ['Singapore PDPA', 'MAS TRM', 'Australia APRA', 'ISO 27017/27018'],
-      quote:
-        'Our 25-person engineering team in Bengaluru had no dedicated GRC hire. Attesto became our overnight security desk for US and Singapore enterprise deals.',
-      author: 'Co-Founder & CTO, Developer Tools Startup (Singapore)',
+      deliverable: {
+        input: 'MAS TRM / APRA / SIG questionnaire + engineering security docs',
+        output: 'Citation-backed CSV/XLSX deliverable + Executive Sign-Off PDF',
+        turnaround: '24-hour overnight SLA across SGT / IST / AEST time zones',
+        signOff: 'Dedicated GRC reviewer validates every gap & remediation timeline',
+      },
     },
   };
 
@@ -221,23 +228,23 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             </h1>
 
             <p className="mt-6 text-lg sm:text-xl text-[#5E6266] max-w-2xl mx-auto leading-relaxed">
-              The agentic due diligence agency for B2B teams who demand enterprise accuracy at scale. One workflow for every security review.
+              We complete your enterprise security questionnaires in 24 hours—combining deterministic policy retrieval with named human GRC sign-off.
             </p>
 
             <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
-                onClick={() => onNavigate('workbench')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#181A1C] hover:bg-black text-white font-semibold text-base shadow-sm transition-all"
+                onClick={() => onOpenAuditModal('Free 10-Question Audit')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#181A1C] hover:bg-black text-white font-semibold text-base shadow-sm"
               >
-                Try live workbench
+                <Sparkles className="w-4 h-4" />
+                Request Free 10-Q Audit
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
-                onClick={() => onOpenAuditModal('Free 10-Question Audit')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-neutral-50 text-[#111315] border border-neutral-200 font-semibold text-base shadow-sm transition-all"
+                onClick={() => onNavigate('workbench')}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-neutral-50 text-[#111315] border border-[#E5E7EB] font-semibold text-base shadow-sm"
               >
-                <Sparkles className="w-4 h-4 text-[#111315]" />
-                Request free 10-Q audit
+                Inspect Live Workbench
               </button>
             </div>
           </div>
@@ -367,19 +374,19 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
         </div>
       </section>
 
-      {/* Regional Use Cases (Reducto Industries Tabs style) */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
+      {/* Regional Use Cases */}
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
               <Globe2 className="w-3.5 h-3.5 text-[#111315]" />
-              Use Cases
+              Regional Coverage
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#111315] tracking-tight">
-              Powering fast-closing B2B teams worldwide.
+              Compliance deliverables built for regional procurement.
             </h2>
             <p className="mt-2 text-[#5E6266]">
-              Trusted across regions where compliance accuracy determines whether a deal closes.
+              Exact inputs, outputs, turnaround SLAs, and human sign-off guarantees for every jurisdiction.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -390,7 +397,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeRegionTab === code
                     ? 'bg-[#181A1C] text-white shadow-sm'
-                    : 'bg-white text-[#5E6266] border border-neutral-200 hover:border-neutral-300 hover:text-[#111315]'
+                    : 'bg-white text-[#5E6266] border border-[#E5E7EB] hover:border-neutral-300 hover:text-[#111315]'
                 }`}
               >
                 {regionUseCases[code].tab}
@@ -399,7 +406,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl bg-white border border-neutral-200 shadow-sm p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-sm p-6 sm:p-8">
           <div className="lg:col-span-7">
             <span className="text-xs font-mono text-[#5E6266] uppercase tracking-wider">
               {activeRegionTab} Region
@@ -412,7 +419,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
               {activeReg.frameworks.map((fw) => (
                 <span
                   key={fw}
-                  className="px-3 py-1 rounded-md bg-neutral-50 border border-neutral-200 text-xs font-mono text-[#111315]"
+                  className="px-3 py-1 rounded-md bg-neutral-50 border border-[#E5E7EB] text-xs font-mono text-[#111315]"
                 >
                   {fw}
                 </span>
@@ -421,30 +428,55 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             <div className="mt-6">
               <button
                 onClick={() => onOpenAuditModal(`Free 10-Q Audit (${activeRegionTab})`)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#181A1C] hover:bg-black text-white font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#181A1C] hover:bg-black text-white font-semibold text-sm"
               >
-                Get started in {activeRegionTab}
+                Request Free 10-Q Audit ({activeRegionTab})
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl bg-neutral-50 border border-neutral-200 p-6 flex flex-col justify-between">
-            <div>
-              <Quote className="w-6 h-6 text-neutral-300 mb-3" />
-              <p className="font-editorial text-xl sm:text-2xl text-[#111315] italic leading-snug">
-                "{activeReg.quote}"
-              </p>
+          <div className="lg:col-span-5 rounded-xl bg-[#FAFAFA] border border-[#E5E7EB] p-6 flex flex-col justify-between space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+              <span className="text-xs font-mono uppercase tracking-wider text-[#111315] font-semibold">
+                Deliverable Sample &amp; SLA
+              </span>
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-700 border border-emerald-200">
+                {activeRegionTab} SLA
+              </span>
             </div>
-            <div className="mt-5 pt-4 border-t border-neutral-200 text-xs font-medium text-[#5E6266]">
-              {activeReg.author}
-            </div>
+            <dl className="space-y-3 text-xs">
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E6266]">
+                  Client Input
+                </dt>
+                <dd className="text-[#111315] font-medium mt-0.5">{activeReg.deliverable.input}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E6266]">
+                  Finished Output
+                </dt>
+                <dd className="text-[#111315] font-medium mt-0.5">{activeReg.deliverable.output}</dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-[#5E6266]">
+                  Turnaround SLA
+                </dt>
+                <dd className="text-[#111315] font-medium mt-0.5">{activeReg.deliverable.turnaround}</dd>
+              </div>
+              <div className="pt-2 border-t border-[#E5E7EB]">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-emerald-700">
+                  Human Sign-Off Guarantee
+                </dt>
+                <dd className="text-[#111315] font-medium mt-0.5">{activeReg.deliverable.signOff}</dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* How It Works + Big Metric (Reducto "Built to read the way humans do") */}
-      <section className="py-20 bg-white border-b border-neutral-200">
+      {/* How It Works + Big Metric */}
+      <section className="py-20 bg-white border-b border-[#E5E7EB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
@@ -503,51 +535,6 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* All-in-one Features Grid */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
-            Features
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#111315] tracking-tight">
-            The all-in-one agentic due diligence desk.
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[
-            {
-              icon: Layers,
-              title: 'Multi-Format Support',
-              desc: 'SIG Lite, CAIQ, HECVAT, custom CSV/XLSX spreadsheets, and vendor portals.',
-            },
-            {
-              icon: Lock,
-              title: 'Zero Data Retention',
-              desc: 'Mutual NDA + tenant-isolated Policy Vault. Your security posture never trains models.',
-            },
-            {
-              icon: Clock,
-              title: '24h Turnaround SLA',
-              desc: 'Upload by 5 PM, receive cited & signed-off deliverables by next business day.',
-            },
-            {
-              icon: ShieldCheck,
-              title: 'Living Trust Library',
-              desc: 'Every approved answer updates your reusable knowledge base for future deals.',
-            },
-          ].map((f) => {
-            const Icon = f.icon;
-            return (
-              <div key={f.title} className="p-5 rounded-xl bg-white border border-neutral-200 shadow-sm">
-                <Icon className="w-5 h-5 text-[#111315] mb-3" />
-                <h3 className="font-semibold text-[#111315] text-sm">{f.title}</h3>
-                <p className="text-xs text-[#5E6266] mt-1.5 leading-relaxed">{f.desc}</p>
-              </div>
-            );
-          })}
         </div>
       </section>
 

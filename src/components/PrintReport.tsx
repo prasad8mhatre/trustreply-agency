@@ -4,9 +4,16 @@ import { QuestionnaireItem } from '../types';
 interface PrintReportProps {
   items: QuestionnaireItem[];
   reviewerName: string;
+  clientCompany: string;
+  engagementRef: string;
 }
 
-export const PrintReport: React.FC<PrintReportProps> = ({ items, reviewerName }) => {
+export const PrintReport: React.FC<PrintReportProps> = ({
+  items,
+  reviewerName,
+  clientCompany,
+  engagementRef,
+}) => {
   const approvedCount = items.filter((i) => i.approved).length;
   const avgConfidence =
     items.length > 0
@@ -15,7 +22,7 @@ export const PrintReport: React.FC<PrintReportProps> = ({ items, reviewerName })
 
   return (
     <div className="print-only text-slate-900 font-sans">
-      <div className="border-b-2 border-slate-900 pb-4 mb-6 flex items-start justify-between">
+      <div className="border-b-2 border-slate-900 pb-4 mb-6 flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Attesto — Executive Security Questionnaire Sign-Off
@@ -24,9 +31,11 @@ export const PrintReport: React.FC<PrintReportProps> = ({ items, reviewerName })
             AI-Assisted Policy Retrieval + Human GRC Verification Report
           </p>
         </div>
-        <div className="text-right text-xs text-slate-700 font-mono">
+        <div className="text-right text-xs text-slate-700 font-mono space-y-0.5">
+          <div>Client: {clientCompany || 'Unassigned'}</div>
+          <div>NDA / Ref: {engagementRef || 'N/A'}</div>
+          <div>GRC Lead: {reviewerName || 'Unassigned'}</div>
           <div>Generated: {new Date().toISOString().slice(0, 10)}</div>
-          <div>GRC Reviewer: {reviewerName}</div>
         </div>
       </div>
 
