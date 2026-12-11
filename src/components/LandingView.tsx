@@ -6,12 +6,25 @@ import {
   BookOpen,
   ShieldCheck,
   Check,
+  Lock,
+  Database,
+  EyeOff,
+  Play,
+  ChevronDown,
+  Mail,
+  Sparkles,
 } from 'lucide-react';
-import { AppView } from '../types';
+import { AppView, AuditRequest } from '../types';
+import { DEFAULT_POLICIES } from '../data/policies';
+import { runRetrievalBatch } from '../engine/retrieval';
+import { LegalDocType } from './LegalModal';
 
 interface LandingViewProps {
   onNavigate: (view: AppView) => void;
   onOpenAuditModal: (tier?: string) => void;
+  onSubmitAudit: (req: Omit<AuditRequest, 'id' | 'submittedAt'>) => AuditRequest;
+  onLoadQuestionsToWorkbench: (questionsText: string) => void;
+  onOpenLegalModal: (tab: LegalDocType) => void;
 }
 
 interface StudioSampleItem {
@@ -20,7 +33,7 @@ interface StudioSampleItem {
   domain: string;
   question: string;
   confidence: number;
-  status: 'High Confidence' | 'Gap Detected';
+  status: 'High Confidence' | 'Needs Review' | 'Gap Detected';
   draftAnswer: string;
   signOff: {
     approved: boolean;
@@ -267,13 +280,146 @@ const PRICING_TIERS = [
   },
 ];
 
-export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAuditModal }) => {
-  const [selectedSampleId, setSelectedSampleId] = useState<string>(STUDIO_SAMPLES[0].id);
-  const [activeRegionTab, setActiveRegionTab] = useState<keyof typeof REGION_MATRIX>('AMER');
+const FAQ_ITEMS = [
+  {
+    question: 'Why Attesto instead of Conveyor, HyperComply, or an internal GRC team?',
+    answer:
+      'Legacy tools give your engineers another SaaS portal to manage and still leave them writing edge-case answers. Attesto combines deterministic BM25 policy retrieval with a named GRC Lead who verifies every flagged control and delivers a signed-off buyer workbook in 24 hours—at a fraction of a full-time GRC hire.',
+  },
+  {
+    question: 'How do you prevent hallucinated compliance claims?',
+    answer:
+      'Every drafted response is grounded in your uploaded Policy Vault via deterministic BM25 retrieval with mandatory section-level citations. If no policy covers a control or confidence drops below threshold, Attesto explicitly flags a Control Gap instead of guessing.',
+  },
+  {
+    question: 'How do you handle outdated policies or conflicting evidence?',
+    answer:
+      'Policy Vault documents are version-tagged and timestamped. When conflicting or stale policy sections surface, the Confidence Triage step routes the item to human GRC review so your team confirms the authoritative control before anything reaches a buyer.',
+  },
+  {
+    question: 'How does Attesto scale 100× without 100× GRC headcount?',
+    answer:
+      'Deterministic retrieval handles 75–85% of repetitive SIG Lite, CAIQ, and GDPR controls automatically with audit-ready citations, focusing human GRC review strictly on net-new gaps, regional regulatory clauses, and final executive sign-off.',
+  },
+];
 
+export const LandingView: React.FC<LandingViewProps> = ({
+  onNavigate,
+  onOpenAuditModal,
+  onSubmitAudit,
+  onLoadQuestionsToWorkbench,
+  onOpenLegalModal,
+}) => {
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(STUDIO_SAMPLES[0].id);
+  const [customQuery, setCustomQuery] = useState<string>('');
+  const [liveResult, setLiveResult] = useState<StudioSampleItem | null>(null);
+  const [activeRegionTab, setActiveRegionTab] = useState<keyof typeof REGION_MATRIX>('AMER');
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+
+  // Inline Free 10-Q Audit Intake state
+  const [intakeEmail, setIntakeEmail] = useState('');
+  const [intakeCompany, setIntakeCompany] = useState('');
+  const [intakeRegion, setIntakeRegion] = useState('AMER (SOC 2 / HIPAA)');
+  const [intakeQuestions, setIntakeQuestions] = useState('');
+  const [intakeConsent, setIntakeConsent] = useState(false);
+  const [intakeError, setIntakeError] = useState('');
+  const [submittedAudit, setSubmittedAudit] = useState<{
+    request: AuditRequest;
+    questionsText: string;
+  } | null>(null);
+
+  const queueItems = liveResult ? [liveResult, ...STUDIO_SAMPLES] : STUDIO_SAMPLES;
   const activeSample =
-    STUDIO_SAMPLES.find((s) => s.id === selectedSampleId) ?? STUDIO_SAMPLES[0];
+    queueItems.find((s) => s.id === selectedSampleId) ?? queueItems[0];
   const activeRegion = REGION_MATRIX[activeRegionTab];
+
+  const handleRunCustomQuestion = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = customQuery.trim();
+    if (!trimmed) return;
+
+    const [evaluated] = runRetrievalBatch(
+      [
+        {
+          id: 'LIVE-01',
+          domain: 'Live Synthetic Query',
+          frameworkRef: 'BM25 Live',
+          question: trimmed,
+        },
+      ],
+      DEFAULT_POLICIES
+    );
+
+    const topCitation = evaluated.citations[0];
+    const mapped: StudioSampleItem = {
+      id: 'LIVE-01',
+      shortTitle: trimmed.length > 28 ? `${trimmed.slice(0, 28)}…` : trimmed,
+      domain: topCitation ? topCitation.policyTitle : 'Policy Vault Query',
+      question: evaluated.question,
+      confidence: evaluated.confidence,
+      status: evaluated.status,
+      draftAnswer: evaluated.draftAnswer,
+      signOff: {
+        approved: evaluated.status === 'High Confidence',
+        label:
+          evaluated.status === 'High Confidence'
+            ? 'Auto-Matched · Ready for GRC Sign-Off'
+            : evaluated.status === 'Needs Review'
+            ? 'Partial Match · Routed to GRC Review'
+            : 'Gap Flagged · Custom Mitigation Needed',
+        timestamp: 'Live BM25 · Synthetic Vault (Acme Cloud)',
+      },
+      citation: topCitation
+        ? {
+            policyTitle: topCitation.policyTitle,
+            sectionId: `${topCitation.policyTitle} (Score ${topCitation.score})`,
+            version: topCitation.version,
+            excerpt: topCitation.snippet,
+          }
+        : {
+            policyTitle: 'Synthetic Policy Vault',
+            sectionId: 'No direct policy match',
+            version: 'v1.0',
+            excerpt:
+              'No synthetic policy section met the BM25 threshold. In production, a GRC Lead drafts a mitigation or requests updated evidence.',
+          },
+    };
+
+    setLiveResult(mapped);
+    setSelectedSampleId(mapped.id);
+  };
+
+  const handleInlineIntakeSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!intakeEmail.trim() || !intakeEmail.includes('@') || !intakeCompany.trim()) {
+      setIntakeError('Please enter a valid work email and company name.');
+      return;
+    }
+    if (!intakeConsent) {
+      setIntakeError('Please accept the Privacy Policy to submit your audit request.');
+      return;
+    }
+
+    const questionsPayload =
+      intakeQuestions.trim() ||
+      'Do you enforce phishing-resistant MFA and SAML 2.0 SSO?\nHow is customer data encrypted at rest and in transit?';
+
+    const created = onSubmitAudit({
+      companyName: intakeCompany.trim(),
+      workEmail: intakeEmail.trim(),
+      questionnaireType: 'Inline 10-Q Audit',
+      region: intakeRegion,
+      selectedTier: 'Free 10-Question Audit',
+      notes: questionsPayload,
+    });
+
+    setSubmittedAudit({ request: created, questionsText: questionsPayload });
+    setIntakeError('');
+    setIntakeEmail('');
+    setIntakeCompany('');
+    setIntakeQuestions('');
+    setIntakeConsent(false);
+  };
 
   return (
     <div className="bg-[#FAFAFA] text-[#111315]">
@@ -295,22 +441,35 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-[#5E6266] max-w-2xl mx-auto leading-relaxed">
-              We complete your enterprise security questionnaires in 24 hours—combining deterministic policy retrieval with named human GRC sign-off.
+              Close enterprise deals faster with automated security due diligence. Attesto turns security questionnaires, vendor assessments, and compliance evidence into verified, citation-backed responses.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {/* 3 Proof Pills */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+              {['Evidence-backed answers', 'Human GRC verification', '24-hour turnaround'].map((pill) => (
+                <span
+                  key={pill}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#E5E7EB] text-xs font-medium text-[#111315] shadow-2xs"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700" />
+                  {pill}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={() => onOpenAuditModal('Free 10-Question Audit')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#181A1C] hover:bg-black text-white font-semibold text-sm shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#181A1C] hover:bg-black text-white font-semibold text-sm shadow-sm transition-colors"
               >
-                Request Free 10-Q Audit
+                Get your first 10 questions audited
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => onNavigate('workbench')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-neutral-50 text-[#111315] border border-[#E5E7EB] font-semibold text-sm shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-neutral-50 text-[#111315] border border-[#E5E7EB] font-semibold text-sm shadow-sm transition-colors"
               >
-                Open Live Workbench
+                Explore the live product
               </button>
             </div>
           </div>
@@ -325,18 +484,45 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                   <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
                   <span className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
                 </div>
-                <span className="text-[11px] sm:text-xs font-mono text-[#5E6266] truncate">
-                  attesto-studio · SIG_Lite_2026.csv · 148 controls · Reviewer: A. Vance (GRC Lead)
+                <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#111315] font-medium truncate">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                  Live Interactive Demo · Synthetic Policy Vault (Acme Cloud)
                 </span>
               </div>
               <button
                 onClick={() => onNavigate('workbench')}
-                className="text-[11px] font-mono font-medium text-[#111315] hover:underline inline-flex items-center gap-1 shrink-0"
+                className="text-[11px] font-mono font-semibold text-[#111315] hover:underline inline-flex items-center gap-1 shrink-0"
               >
-                Launch full workbench
-                <ArrowRight className="w-3 h-3" />
+                Open Full Workbench →
               </button>
             </div>
+
+            {/* Interactive "Test your own question" Bar */}
+            <form
+              onSubmit={handleRunCustomQuestion}
+              className="px-4 py-3 bg-white border-b border-[#E5E7EB] flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5"
+            >
+              <label htmlFor="studio-test-query" className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266] shrink-0">
+                Test your own question:
+              </label>
+              <div className="flex-1 flex items-center gap-2">
+                <input
+                  id="studio-test-query"
+                  type="text"
+                  value={customQuery}
+                  onChange={(e) => setCustomQuery(e.target.value)}
+                  placeholder="e.g. Do you support SSO and SAML 2.0?"
+                  className="flex-1 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] text-xs text-[#111315] placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#181A1C]/15 focus:bg-white"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold shrink-0 transition-colors"
+                >
+                  <Play className="w-3 h-3" />
+                  Run
+                </button>
+              </div>
+            </form>
 
             {/* 3-Column Split-Pane */}
             <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E5E7EB]">
@@ -344,12 +530,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
               <div className="lg:col-span-3 bg-white">
                 <div className="px-4 py-2.5 border-b border-[#E5E7EB] flex items-center justify-between">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266] font-semibold">
-                    Queue (4 sample)
+                    Queue ({queueItems.length} {queueItems.length === 1 ? 'item' : 'items'})
                   </span>
                   <span className="text-[11px] font-mono text-[#5E6266]">SIG / GDPR</span>
                 </div>
                 <div className="divide-y divide-[#E5E7EB]">
-                  {STUDIO_SAMPLES.map((sample) => {
+                  {queueItems.map((sample) => {
                     const isActive = sample.id === activeSample.id;
                     return (
                       <button
@@ -370,6 +556,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                             className={`text-[10px] font-mono font-medium px-1.5 py-0.5 rounded ${
                               sample.status === 'High Confidence'
                                 ? 'bg-emerald-50 text-emerald-700'
+                                : sample.status === 'Needs Review'
+                                ? 'bg-amber-50 text-amber-700'
                                 : 'bg-rose-50 text-rose-700'
                             }`}
                           >
@@ -401,6 +589,11 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                         <CheckCircle2 className="w-3 h-3" />
                         {activeSample.confidence}% High Confidence
+                      </span>
+                    ) : activeSample.status === 'Needs Review' ? (
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                        <AlertTriangle className="w-3 h-3" />
+                        {activeSample.confidence}% Needs Review
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">
@@ -629,7 +822,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       </section>
 
       {/* Enterprise Pricing Table */}
-      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
         <div className="max-w-2xl mb-10">
           <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5E6266] mb-2">
             Pricing
@@ -677,6 +870,408 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
               </button>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Security & Data Handling Architecture */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
+        <div className="max-w-2xl mb-10">
+          <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5E6266] mb-2">
+            Security &amp; Data Handling
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315]">
+            Built for sensitive compliance evidence.
+          </h2>
+          <p className="mt-2 text-sm text-[#5E6266]">
+            Clear architectural controls and transparent posture—never overclaiming third-party
+            attestations.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-[#E5E7EB] divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB] bg-white rounded-xl overflow-hidden">
+          <div className="p-6">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-3">
+              <Lock className="w-4 h-4 text-[#111315]" />
+              <span>Encryption</span>
+            </div>
+            <h3 className="text-base font-semibold text-[#111315]">
+              AES-256 at rest · TLS 1.3 in transit
+            </h3>
+            <p className="mt-2 text-xs text-[#5E6266] leading-relaxed">
+              Managed policy vaults and questionnaire payloads are encrypted at rest with AES-256
+              and transmitted exclusively over TLS 1.3 with strict HSTS enforcement.
+            </p>
+          </div>
+
+          <div className="p-6">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-3">
+              <EyeOff className="w-4 h-4 text-[#111315]" />
+              <span>Zero Model Training</span>
+            </div>
+            <h3 className="text-base font-semibold text-[#111315]">
+              Never used to train AI models
+            </h3>
+            <p className="mt-2 text-xs text-[#5E6266] leading-relaxed">
+              Your SOC 2 reports, internal policies, and buyer questionnaires are strictly excluded
+              from foundation model training or cross-customer retrieval indexes.
+            </p>
+          </div>
+
+          <div className="p-6">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-3">
+              <Database className="w-4 h-4 text-[#111315]" />
+              <span>Tenant Isolation &amp; Purge</span>
+            </div>
+            <h3 className="text-base font-semibold text-[#111315]">
+              Isolated vaults · 30-day / on-demand purge
+            </h3>
+            <p className="mt-2 text-xs text-[#5E6266] leading-relaxed">
+              Each organization operates in an isolated Policy Vault. Trial audit artifacts purge
+              automatically after 30 days, or immediately upon request to{' '}
+              <a href="mailto:hello@attesto.ai" className="text-[#111315] underline">
+                hello@attesto.ai
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+
+        {/* Frameworks Supported vs. Current Attestation */}
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 border border-[#E5E7EB] divide-y md:divide-y-0 md:divide-x divide-[#E5E7EB] bg-white rounded-xl overflow-hidden">
+          <div className="p-6">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266] mb-2">
+              Frameworks Supported (Customer Mapping)
+            </div>
+            <p className="text-xs text-[#5E6266] leading-relaxed mb-3">
+              Attesto ingests, maps, and cites your evidence across major enterprise and regional
+              due diligence frameworks:
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                'SOC 2 Type II',
+                'ISO/IEC 27001:2022',
+                'SIG Lite / Core',
+                'CAIQ v4',
+                'GDPR Art. 28/33',
+                'UAE PDPL',
+                'HIPAA',
+                'DORA',
+              ].map((fw) => (
+                <span
+                  key={fw}
+                  className="px-2 py-0.5 rounded bg-[#FAFAFA] border border-[#E5E7EB] text-[11px] font-mono text-[#111315]"
+                >
+                  {fw}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-6 bg-[#FAFAFA]/60">
+            <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 mb-2">
+              Current Attestation &amp; Posture
+            </div>
+            <p className="text-xs text-[#111315] leading-relaxed">
+              <strong>Transparent disclosure:</strong> Attesto operates with AES-256 / TLS 1.3
+              controls, mutual NDA protection, and zero model training from day one. Formal
+              third-party SOC 2 Type II attestation for the Attesto platform is on our 2026
+              roadmap—we never claim a third-party certification before the audit report is issued.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Attesto Scales + Buyer / YC FAQ */}
+      <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-5">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5E6266] mb-2">
+              Why Attesto Scales
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111315]">
+              Software-leveraged due diligence, not a body shop.
+            </h2>
+            <p className="mt-3 text-sm text-[#5E6266] leading-relaxed">
+              Pure SaaS portals still dump 200-row spreadsheets on your engineers. Pure consulting
+              agencies bill hourly and break at scale. Attesto pairs a deterministic BM25 retrieval
+              engine with human GRC verification only where judgment matters.
+            </p>
+
+            <div className="mt-6 border border-[#E5E7EB] rounded-xl bg-white divide-y divide-[#E5E7EB] overflow-hidden">
+              <div className="p-4 flex items-center justify-between text-xs">
+                <span className="font-mono text-[#5E6266]">75–85% Controls</span>
+                <span className="font-semibold text-[#111315]">
+                  Deterministic BM25 + Section Citations
+                </span>
+              </div>
+              <div className="p-4 flex items-center justify-between text-xs">
+                <span className="font-mono text-[#5E6266]">15–25% Edge Cases</span>
+                <span className="font-semibold text-[#111315]">
+                  Named GRC Lead Triage &amp; Mitigations
+                </span>
+              </div>
+              <div className="p-4 flex items-center justify-between text-xs bg-[#FAFAFA]">
+                <span className="font-mono text-emerald-700">Result</span>
+                <span className="font-semibold text-[#111315]">
+                  24h SLA · 100× Deal Velocity
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5E6266] mb-3">
+              Buyer &amp; Diligence FAQ
+            </div>
+            <div className="border border-[#E5E7EB] rounded-xl bg-white divide-y divide-[#E5E7EB] overflow-hidden">
+              {FAQ_ITEMS.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={item.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#FAFAFA] transition-colors"
+                      aria-expanded={isOpen}
+                    >
+                      <span className="text-sm font-semibold text-[#111315]">
+                        {item.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-4 h-4 text-[#5E6266] shrink-0 transition-transform ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-xs text-[#5E6266] leading-relaxed">
+                        {item.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder & Contact Band */}
+      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-full bg-[#181A1C] text-white flex items-center justify-center font-mono text-sm font-bold shrink-0">
+              PM
+            </div>
+            <div>
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266]">
+                Founder &amp; Direct Contact
+              </div>
+              <h3 className="text-base font-bold text-[#111315] mt-0.5">
+                Prasad Mhatre — Founder, Attesto
+              </h3>
+              <p className="mt-1 text-xs text-[#5E6266] max-w-2xl leading-relaxed">
+                Building automated security due diligence workflows for B2B software teams closing
+                enterprise deals across AMER, EMEA, UAE, and APAC.
+              </p>
+            </div>
+          </div>
+          <a
+            href="mailto:hello@attesto.ai"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] hover:bg-neutral-100 text-xs font-mono font-semibold text-[#111315] shrink-0 self-start md:self-auto transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            hello@attesto.ai
+          </a>
+        </div>
+      </section>
+
+      {/* Inline Free 10-Question Audit Intake Form */}
+      <section
+        id="inline-audit-intake"
+        className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
+        <div className="rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden shadow-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-5 p-6 sm:p-8 bg-[#FAFAFA] border-b lg:border-b-0 lg:border-r border-[#E5E7EB] flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#E5E7EB] text-[11px] font-mono text-[#111315] mb-4">
+                  <Sparkles className="w-3 h-3 text-emerald-700" />
+                  Free 10-Question Audit · 24h SLA
+                </div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#111315]">
+                  Test Attesto on your live buyer questions.
+                </h2>
+                <p className="mt-2.5 text-xs text-[#5E6266] leading-relaxed">
+                  Paste up to 10 security questions below. We&apos;ll save your intake, let you
+                  run them immediately in the Live Workbench against our synthetic Policy Vault,
+                  and follow up within 24 hours with human GRC verification.
+                </p>
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-[#E5E7EB] space-y-2 text-xs text-[#5E6266]">
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>Zero model training on your questions</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-emerald-700" />
+                  <span>Instant 1-click load into Live Workbench</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 p-6 sm:p-8">
+              {submittedAudit ? (
+                <div className="space-y-5">
+                  <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex items-start gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+                    <div className="space-y-1">
+                      <p className="text-sm font-semibold text-emerald-900">
+                        Audit Request Saved —{' '}
+                        <span className="font-mono">{submittedAudit.request.id}</span>
+                      </p>
+                      <p className="text-xs text-emerald-800 leading-relaxed">
+                        Logged for <strong>{submittedAudit.request.companyName}</strong> (
+                        {submittedAudit.request.workEmail}). Your request is stored in local
+                        audit history.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onLoadQuestionsToWorkbench(submittedAudit.questionsText)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold transition-colors"
+                    >
+                      Load these questions into Live Workbench →
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSubmittedAudit(null)}
+                      className="px-4 py-2.5 rounded-lg border border-[#E5E7EB] bg-white hover:bg-neutral-50 text-xs font-semibold text-[#111315] transition-colors"
+                    >
+                      Submit another batch
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleInlineIntakeSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="intake-email"
+                        className="block text-xs font-medium text-[#111315] mb-1"
+                      >
+                        Work Email *
+                      </label>
+                      <input
+                        id="intake-email"
+                        type="email"
+                        required
+                        value={intakeEmail}
+                        onChange={(e) => setIntakeEmail(e.target.value)}
+                        placeholder="alex@company.com"
+                        className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] text-xs text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#181A1C]/15 focus:bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="intake-company"
+                        className="block text-xs font-medium text-[#111315] mb-1"
+                      >
+                        Company *
+                      </label>
+                      <input
+                        id="intake-company"
+                        type="text"
+                        required
+                        value={intakeCompany}
+                        onChange={(e) => setIntakeCompany(e.target.value)}
+                        placeholder="Acme Cloud Inc."
+                        className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] text-xs text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#181A1C]/15 focus:bg-white"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="intake-region"
+                      className="block text-xs font-medium text-[#111315] mb-1"
+                    >
+                      Target Compliance Region
+                    </label>
+                    <select
+                      id="intake-region"
+                      value={intakeRegion}
+                      onChange={(e) => setIntakeRegion(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] text-xs text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#181A1C]/15 focus:bg-white"
+                    >
+                      <option value="AMER (SOC 2 / HIPAA)">AMER (SOC 2 / HIPAA)</option>
+                      <option value="EMEA (GDPR / ISO 27001 / DORA)">
+                        EMEA (GDPR / ISO 27001 / DORA)
+                      </option>
+                      <option value="UAE & GCC (PDPL / ADHICS)">UAE &amp; GCC (PDPL / ADHICS)</option>
+                      <option value="APAC (MAS TRM / PDPA)">APAC (MAS TRM / PDPA)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="intake-questions"
+                      className="block text-xs font-medium text-[#111315] mb-1"
+                    >
+                      Sample Questions (one per line)
+                    </label>
+                    <textarea
+                      id="intake-questions"
+                      rows={4}
+                      value={intakeQuestions}
+                      onChange={(e) => setIntakeQuestions(e.target.value)}
+                      placeholder={
+                        '1. Do you enforce phishing-resistant MFA and SAML 2.0 SSO?\n2. How is customer data encrypted at rest and in transit?\n3. What is your breach notification SLA under GDPR / PDPL?'
+                      }
+                      className="w-full px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] text-xs font-mono text-[#111315] focus:outline-none focus:ring-2 focus:ring-[#181A1C]/15 focus:bg-white"
+                    />
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <input
+                      id="intake-consent"
+                      type="checkbox"
+                      checked={intakeConsent}
+                      onChange={(e) => setIntakeConsent(e.target.checked)}
+                      className="mt-0.5 rounded border-neutral-300 text-[#181A1C] focus:ring-[#181A1C]"
+                    />
+                    <label htmlFor="intake-consent" className="text-xs text-[#5E6266]">
+                      I agree to the{' '}
+                      <button
+                        type="button"
+                        onClick={() => onOpenLegalModal('privacy')}
+                        className="text-[#111315] underline hover:no-underline"
+                      >
+                        Privacy Policy
+                      </button>{' '}
+                      (zero model training &amp; 30-day purge rights).
+                    </label>
+                  </div>
+
+                  {intakeError && (
+                    <p className="text-xs text-rose-700 font-medium">{intakeError}</p>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold transition-colors"
+                  >
+                    Submit Free 10-Q Audit
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </section>
     </div>

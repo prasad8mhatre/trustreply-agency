@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react';
 import { ApiSettings, AppView, AuditRequest, PolicyDoc, QuestionnaireItem } from './types';
 import { DEFAULT_POLICIES } from './data/policies';
 import { DEFAULT_QUESTIONNAIRE } from './data/questionnaire';
-import { runRetrievalBatch } from './engine/retrieval';
+import { runRetrievalBatch, parsePlainQuestions } from './engine/retrieval';
 import { Navbar } from './components/Navbar';
 import { LandingView } from './components/LandingView';
 import { WorkbenchView } from './components/WorkbenchView';
 import { PlaybookView } from './components/PlaybookView';
 import { AuditModal } from './components/AuditModal';
+import { LegalDocType, LegalModal } from './components/LegalModal';
 
 const LS_POLICIES = 'attesto_policies_v1';
 const LS_ITEMS = 'attesto_questionnaire_v1';
@@ -18,6 +19,8 @@ export function App() {
   const [activeView, setActiveView] = useState<AppView>('landing');
   const [auditModalOpen, setAuditModalOpen] = useState(false);
   const [auditTier, setAuditTier] = useState<string | undefined>(undefined);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalDocType>('privacy');
 
   const [policies, setPolicies] = useState<PolicyDoc[]>(() => {
     try {
@@ -111,6 +114,21 @@ export function App() {
     setAuditRequests((prev) => prev.filter((r) => r.id !== id));
   };
 
+  const handleOpenLegalModal = (tab: LegalDocType) => {
+    setLegalTab(tab);
+    setLegalModalOpen(true);
+  };
+
+  const handleLoadQuestionsToWorkbench = (questionsText: string) => {
+    const parsed = parsePlainQuestions(questionsText);
+    if (parsed.length > 0) {
+      const evaluated = runRetrievalBatch(parsed, policies);
+      setItems(evaluated);
+    }
+    setActiveView('workbench');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#111315]">
       <Navbar
@@ -125,6 +143,9 @@ export function App() {
           <LandingView
             onNavigate={setActiveView}
             onOpenAuditModal={handleOpenAuditModal}
+            onSubmitAudit={handleSubmitAudit}
+            onLoadQuestionsToWorkbench={handleLoadQuestionsToWorkbench}
+            onOpenLegalModal={handleOpenLegalModal}
           />
         )}
         {activeView === 'workbench' && (
@@ -140,15 +161,61 @@ export function App() {
         {activeView === 'playbook' && <PlaybookView />}
       </main>
 
-      <footer className="no-print border-t border-neutral-200 py-6 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5E6266]">
-          <div className="flex items-center gap-2">
+      <footer className="no-print border-t border-neutral-200 py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-[#5E6266]">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="font-semibold text-[#111315]">Attesto</span>
             <span>•</span>
-            <span>AI-Native Security Questionnaire & Vendor Due Diligence Agency</span>
+            <span>AI-Native Security Due Diligence Platform</span>
+            <span>•</span>
+            <a
+              href="mailto:hello@attesto.ai"
+              className="font-mono text-[#111315] hover:underline"
+            >
+              hello@attesto.ai
+            </a>
           </div>
-          <div className="flex items-center gap-4 font-mono">
-            <span>SOC 2 • ISO 27001 • GDPR • UAE PDPL</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://www.linkedin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#111315] transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#111315] transition-colors"
+            >
+              GitHub
+            </a>
+            <button
+              type="button"
+              onClick={() => handleOpenLegalModal('privacy')}
+              className="hover:text-[#111315] transition-colors"
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              onClick={() => handleOpenLegalModal('terms')}
+              className="hover:text-[#111315] transition-colors"
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveView('playbook');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="text-neutral-400 hover:text-[#111315] transition-colors font-mono"
+            >
+              Operator Playbook
+            </button>
           </div>
         </div>
       </footer>
@@ -161,6 +228,12 @@ export function App() {
         onSubmitRequest={handleSubmitAudit}
         onDeleteRequest={handleDeleteAudit}
         onLaunchWorkbench={() => setActiveView('workbench')}
+      />
+
+      <LegalModal
+        isOpen={legalModalOpen}
+        initialTab={legalTab}
+        onClose={() => setLegalModalOpen(false)}
       />
     </div>
   );

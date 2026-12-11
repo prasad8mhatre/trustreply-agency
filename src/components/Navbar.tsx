@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Sparkles, Terminal, Rocket, ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, Sparkles, Terminal, ArrowUpRight } from 'lucide-react';
 import { AppView } from '../types';
 
 interface NavbarProps {
@@ -16,14 +16,13 @@ export const Navbar: React.FC<NavbarProps> = ({
   auditCount,
 }) => {
   const navItems: { id: AppView; label: string; icon: React.ReactNode; badge?: string }[] = [
-    { id: 'landing', label: 'Agency Landing', icon: <ShieldCheck className="w-4 h-4" /> },
+    { id: 'landing', label: 'Platform', icon: <ShieldCheck className="w-4 h-4" /> },
     {
       id: 'workbench',
       label: 'Live Workbench',
       icon: <Terminal className="w-4 h-4" />,
       badge: 'BM25 + GRC',
     },
-    { id: 'playbook', label: 'GTM Playbook', icon: <Rocket className="w-4 h-4" /> },
   ];
 
   return (
@@ -93,8 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#181A1C] hover:bg-black text-white shadow-sm active:scale-[0.99] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700/40"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Request Free 10-Q Audit</span>
-            <span className="sm:hidden">10-Q Audit</span>
+            <span>Get 10-Q Audit</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </button>
         </div>
