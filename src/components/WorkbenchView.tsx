@@ -92,6 +92,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
   const setReviewerName = (name: string) =>
     setEngagementMeta((prev) => ({ ...prev, reviewerName: name }));
   const [highlightedPolicyId, setHighlightedPolicyId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => items[0]?.id ?? null);
 
   const [showPasteModal, setShowPasteModal] = useState(false);
   const [pasteText, setPasteText] = useState('');
@@ -134,6 +135,9 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
     }
     return true;
   });
+
+  const selectedItem =
+    filteredItems.find((i) => i.id === selectedId) ?? filteredItems[0] ?? null;
 
   // Actions
   const handleRerunEngine = () => {
@@ -617,134 +621,302 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               </div>
             </div>
 
-            {/* Question List */}
-            <div className="space-y-4">
-              {filteredItems.map((item) => (
-                <div
-                  key={item.id}
-                  className={`p-5 rounded-2xl border bg-white shadow-sm transition-all ${
-                    item.approved
-                      ? 'border-emerald-200 ring-1 ring-emerald-100'
-                      : 'border-neutral-200 hover:border-neutral-300'
-                  }`}
-                >
-                  {/* Top Metadata Row */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-neutral-100 text-[#111315] border border-neutral-200">
-                        {item.id}
-                      </span>
-                      <span className="text-xs font-medium text-[#111315]">{item.domain}</span>
-                      {item.frameworkRef && (
-                        <span className="text-[11px] font-mono text-neutral-500">
-                          [{item.frameworkRef}]
-                        </span>
-                      )}
-                      {statusBadge(item)}
-                      {item.llmEnhanced && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-violet-50 text-violet-700 border border-violet-200">
-                          <Sparkles className="w-2.5 h-2.5" />
-                          LLM Polished
-                        </span>
-                      )}
-                    </div>
+            {/* Question List + Sticky Right Evidence Inspector */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-8 space-y-4">
+                {filteredItems.map((item) => {
+                  const isSelected = selectedItem?.id === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => setSelectedId(item.id)}
+                      className={`p-5 rounded-2xl border bg-white shadow-sm transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-l-2 border-l-[#181A1C] border-[#111315]/30 ring-1 ring-[#181A1C]/10'
+                          : item.approved
+                          ? 'border-emerald-200 ring-1 ring-emerald-100'
+                          : 'border-neutral-200 hover:border-neutral-300'
+                      }`}
+                    >
+                      {/* Top Metadata Row */}
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-neutral-100 text-[#111315] border border-neutral-200">
+                            {item.id}
+                          </span>
+                          <span className="text-xs font-medium text-[#111315]">{item.domain}</span>
+                          {item.frameworkRef && (
+                            <span className="text-[11px] font-mono text-neutral-500">
+                              [{item.frameworkRef}]
+                            </span>
+                          )}
+                          {statusBadge(item)}
+                          {item.llmEnhanced && (
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-violet-50 text-violet-700 border border-violet-200">
+                              <Sparkles className="w-2.5 h-2.5" />
+                              LLM Polished
+                            </span>
+                          )}
+                        </div>
 
-                    <div className="flex items-center gap-3">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-mono text-neutral-600">
-                          Confidence: <strong className="text-[#111315]">{item.confidence}%</strong>
-                        </span>
-                        <div className="w-16 h-1.5 rounded-full bg-neutral-100 overflow-hidden">
-                          <div
-                            className={`h-full ${
-                              item.confidence >= 72
-                                ? 'bg-emerald-600'
-                                : item.confidence >= 44
-                                ? 'bg-amber-500'
-                                : 'bg-rose-600'
+                        <div className="flex items-center gap-3">
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-mono text-neutral-600">
+                              Confidence: <strong className="text-[#111315]">{item.confidence}%</strong>
+                            </span>
+                            <div className="w-16 h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+                              <div
+                                className={`h-full ${
+                                  item.confidence >= 72
+                                    ? 'bg-emerald-600'
+                                    : item.confidence >= 44
+                                    ? 'bg-amber-500'
+                                    : 'bg-rose-600'
+                                }`}
+                                style={{ width: `${item.confidence}%` }}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Question */}
+                      <h3 className="text-sm sm:text-base font-semibold text-[#111315] mb-3 leading-snug">
+                        {item.question}
+                      </h3>
+
+                      {/* Inline Editable Answer */}
+                      <div className="space-y-2">
+                        <textarea
+                          rows={3}
+                          value={item.draftAnswer}
+                          onFocus={() => setSelectedId(item.id)}
+                          onChange={(e) => handleAnswerEdit(item.id, e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 focus:border-[#111315] focus:bg-white text-xs sm:text-sm text-[#111315] leading-relaxed focus:outline-none transition-colors"
+                        />
+                      </div>
+
+                      {/* Citations + Actions Footer */}
+                      <div className="mt-3 pt-3 border-t border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] text-neutral-500 mr-1">Policy Citations:</span>
+                          {item.citations.length > 0 ? (
+                            item.citations.map((cite) => (
+                              <button
+                                key={cite.policyId}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleJumpToPolicy(cite.policyId);
+                                }}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-[11px] text-[#111315] transition-colors"
+                                title={`Inspect ${cite.policyTitle} in Policy Vault`}
+                              >
+                                <BookOpen className="w-3 h-3 text-neutral-600" />
+                                <span>
+                                  {cite.policyTitle} ({cite.version})
+                                </span>
+                              </button>
+                            ))
+                          ) : (
+                            <span className="text-[11px] text-rose-700 font-mono">
+                              No matching policy found in Vault
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 shrink-0">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedId(item.id);
+                              handleEnhanceLLM(item);
+                            }}
+                            disabled={enhancingId === item.id}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-medium text-[#111315] transition-colors disabled:opacity-60"
+                          >
+                            {enhancingId === item.id ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-600" />
+                            ) : (
+                              <Sparkles className="w-3.5 h-3.5 text-violet-600" />
+                            )}
+                            Enhance with LLM
+                          </button>
+
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedId(item.id);
+                              handleToggleApprove(item.id);
+                            }}
+                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                              item.approved
+                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                                : 'bg-[#181A1C] hover:bg-black text-white'
                             }`}
-                            style={{ width: `${item.confidence}%` }}
-                          />
+                          >
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            {item.approved ? 'Signed Off' : 'Approve & Sign Off'}
+                          </button>
                         </div>
                       </div>
                     </div>
+                  );
+                })}
+
+                {filteredItems.length === 0 && (
+                  <div className="p-10 text-center rounded-2xl bg-white border border-neutral-200 text-sm text-neutral-600">
+                    No questions match the current filter.
                   </div>
+                )}
+              </div>
 
-                  {/* Question */}
-                  <h3 className="text-sm sm:text-base font-semibold text-[#111315] mb-3 leading-snug">
-                    {item.question}
-                  </h3>
-
-                  {/* Inline Editable Answer */}
-                  <div className="space-y-2">
-                    <textarea
-                      rows={3}
-                      value={item.draftAnswer}
-                      onChange={(e) => handleAnswerEdit(item.id, e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 focus:border-[#111315] focus:bg-white text-xs sm:text-sm text-[#111315] leading-relaxed focus:outline-none transition-colors"
-                    />
+              {/* Sticky Right Evidence Inspector */}
+              <aside className="lg:col-span-4 lg:sticky lg:top-20 rounded-xl border border-[#E5E7EB] bg-white shadow-sm overflow-hidden">
+                <div className="px-4 py-3 bg-[#FAFAFA] border-b border-[#E5E7EB] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#111315]" />
+                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#111315]">
+                      Evidence Inspector
+                    </span>
                   </div>
+                  {selectedItem && (
+                    <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-[#E5E7EB] text-[#111315]">
+                      {selectedItem.id}
+                    </span>
+                  )}
+                </div>
 
-                  {/* Citations + Actions Footer */}
-                  <div className="mt-3 pt-3 border-t border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-neutral-500 mr-1">Policy Citations:</span>
-                      {item.citations.length > 0 ? (
-                        item.citations.map((cite) => (
-                          <button
-                            key={cite.policyId}
-                            onClick={() => handleJumpToPolicy(cite.policyId)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-[11px] text-[#111315] transition-colors"
-                            title={`Inspect ${cite.policyTitle} in Policy Vault`}
-                          >
-                            <BookOpen className="w-3 h-3 text-neutral-600" />
-                            <span>
-                              {cite.policyTitle} ({cite.version})
-                            </span>
-                          </button>
-                        ))
-                      ) : (
-                        <span className="text-[11px] text-rose-700 font-mono">
-                          No matching policy found in Vault
+                {selectedItem ? (
+                  <div className="divide-y divide-[#E5E7EB]">
+                    {/* Triage Status */}
+                    <div className="p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266]">
+                          Triage Status
                         </span>
+                        {statusBadge(selectedItem)}
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-[#5E6266]">BM25 Confidence</span>
+                          <span className="font-mono font-bold text-[#111315]">
+                            {selectedItem.confidence}%
+                          </span>
+                        </div>
+                        <div className="w-full h-1.5 rounded-full bg-neutral-100 overflow-hidden">
+                          <div
+                            className={`h-full ${
+                              selectedItem.confidence >= 72
+                                ? 'bg-emerald-600'
+                                : selectedItem.confidence >= 44
+                                ? 'bg-amber-500'
+                                : 'bg-rose-600'
+                            }`}
+                            style={{ width: `${selectedItem.confidence}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-1 flex items-center justify-between text-[11px]">
+                        <span className="text-[#5E6266]">Sign-Off State</span>
+                        {selectedItem.approved ? (
+                          <span className="font-mono text-emerald-700 font-medium">
+                            Signed off by {selectedItem.approvedBy || reviewerName}
+                          </span>
+                        ) : (
+                          <span className="font-mono text-amber-700">Pending GRC Sign-Off</span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Matched Policy Vault Excerpts */}
+                    <div className="p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-[#5E6266]">
+                          Matched Policy Vault Excerpts
+                        </span>
+                        <span className="text-[11px] font-mono text-[#5E6266]">
+                          {selectedItem.citations.length} cited
+                        </span>
+                      </div>
+
+                      {selectedItem.citations.length > 0 ? (
+                        <div className="space-y-3">
+                          {selectedItem.citations.map((cite) => (
+                            <div
+                              key={cite.policyId}
+                              className="rounded-lg border border-[#E5E7EB] bg-[#FAFAFA] p-3 space-y-2"
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div>
+                                  <div className="text-xs font-semibold text-[#111315]">
+                                    {cite.policyTitle}
+                                  </div>
+                                  <div className="text-[11px] font-mono text-[#5E6266]">
+                                    {cite.version}
+                                  </div>
+                                </div>
+                                <span className="shrink-0 px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] font-mono text-[10px] font-semibold text-[#111315]">
+                                  {cite.score}% match
+                                </span>
+                              </div>
+
+                              <p className="text-xs text-[#111315] leading-relaxed border-l-2 border-l-[#181A1C] pl-2.5 bg-white py-2 pr-2 rounded-r">
+                                {cite.snippet}
+                              </p>
+
+                              <button
+                                onClick={() => handleJumpToPolicy(cite.policyId)}
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#111315] hover:underline"
+                              >
+                                <BookOpen className="w-3 h-3" />
+                                Open in Policy Vault
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <div className="rounded-lg border border-rose-200 bg-rose-50/60 p-3 text-xs text-rose-800 leading-relaxed">
+                          No matching policy excerpt found in Policy Vault. Add a policy document or draft a custom GRC mitigation statement.
+                        </div>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    {/* Quick Actions */}
+                    <div className="p-4 bg-[#FAFAFA] flex flex-col gap-2">
                       <button
-                        onClick={() => handleEnhanceLLM(item)}
-                        disabled={enhancingId === item.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-medium text-[#111315] transition-colors disabled:opacity-60"
+                        onClick={() => handleToggleApprove(selectedItem.id)}
+                        className={`w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                          selectedItem.approved
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                            : 'bg-[#181A1C] hover:bg-black text-white'
+                        }`}
                       >
-                        {enhancingId === item.id ? (
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {selectedItem.approved ? 'Signed Off' : 'Approve & Sign Off'}
+                      </button>
+
+                      <button
+                        onClick={() => handleEnhanceLLM(selectedItem)}
+                        disabled={enhancingId === selectedItem.id}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white hover:bg-neutral-50 border border-[#E5E7EB] text-xs font-medium text-[#111315] transition-colors disabled:opacity-60"
+                      >
+                        {enhancingId === selectedItem.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-600" />
                         ) : (
                           <Sparkles className="w-3.5 h-3.5 text-violet-600" />
                         )}
                         Enhance with LLM
                       </button>
-
-                      <button
-                        onClick={() => handleToggleApprove(item.id)}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                          item.approved
-                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
-                            : 'bg-[#181A1C] hover:bg-black text-white'
-                        }`}
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        {item.approved ? 'Signed Off' : 'Approve & Sign Off'}
-                      </button>
                     </div>
                   </div>
-                </div>
-              ))}
-
-              {filteredItems.length === 0 && (
-                <div className="p-10 text-center rounded-2xl bg-white border border-neutral-200 text-sm text-neutral-600">
-                  No questions match the current filter.
-                </div>
-              )}
+                ) : (
+                  <div className="p-6 text-center text-xs text-[#5E6266]">
+                    Select any question row to inspect matched Policy Vault excerpts and triage status.
+                  </div>
+                )}
+              </aside>
             </div>
           </div>
         )}
