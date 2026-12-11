@@ -112,7 +112,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#070B14] text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#FAFAFA] text-[#111315]">
       <Navbar
         activeView={activeView}
         onChangeView={setActiveView}
@@ -140,10 +140,10 @@ export function App() {
         {activeView === 'playbook' && <PlaybookView />}
       </main>
 
-      <footer className="no-print border-t border-slate-800/80 py-6 bg-[#060911]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <footer className="no-print border-t border-neutral-200 py-6 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#5E6266]">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-300">Attesto</span>
+            <span className="font-semibold text-[#111315]">Attesto</span>
             <span>•</span>
             <span>AI-Native Security Questionnaire & Vendor Due Diligence Agency</span>
           </div>

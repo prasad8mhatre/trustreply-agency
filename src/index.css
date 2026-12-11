@@ -13,22 +13,26 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #0b1120;
+    background: #fafafa;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
+    background: #d4d4d8;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #334155;
+    background: #a1a1aa;
   }
 }
 
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
 .bg-grid-pattern {
-  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(17, 19, 21, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 21, 0.04) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 

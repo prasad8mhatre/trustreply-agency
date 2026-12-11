@@ -189,71 +189,70 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
   const activeReg = regionUseCases[activeRegionTab];
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-hidden bg-[#FAFAFA]">
       {/* Top Announcement Bar (Reducto-style) */}
-      <div className="border-b border-slate-800/80 bg-slate-900/70">
+      <div className="border-b border-neutral-200 bg-neutral-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-center text-center">
           <button
             onClick={() => onNavigate('workbench')}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#5E6266] hover:text-[#111315] transition-colors"
           >
-            <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-semibold text-[11px]">
+            <span className="px-2 py-0.5 rounded-full bg-white border border-neutral-200 text-[#111315] font-mono font-semibold text-[11px]">
               NEW
             </span>
             <span>
-              Introducing <strong className="text-white">Attesto Engine</strong>: parse, cite, and sign off SIG, CAIQ &amp; SOC 2 questionnaires in 24 hours
+              Introducing <strong className="text-[#111315] font-semibold">Attesto Engine</strong>: parse, cite, and sign off SIG, CAIQ &amp; SOC 2 questionnaires in 24 hours
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
+            <ArrowRight className="w-3.5 h-3.5 text-[#111315]" />
           </button>
         </div>
       </div>
 
       {/* Hero Section */}
-      <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-24 bg-grid-pattern border-b border-slate-800/70">
-        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/[0.06] via-transparent to-[#070B14] pointer-events-none" />
+      <section className="relative pt-16 pb-20 sm:pt-24 sm:pb-24 bg-grid-pattern border-b border-neutral-200">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-transparent to-[#FAFAFA] pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#111315] leading-[1.06]">
               Turn questionnaires into{' '}
-              <span className="bg-gradient-to-r from-emerald-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
-                signed-off deals
+              <span className="font-editorial italic font-normal text-[1.08em] text-[#111315]">
+                signed-off deals.
               </span>
-              .
             </h1>
 
-            <p className="mt-6 text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-6 text-lg sm:text-xl text-[#5E6266] max-w-2xl mx-auto leading-relaxed">
               The agentic due diligence agency for B2B teams who demand enterprise accuracy at scale. One workflow for every security review.
             </p>
 
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
                 onClick={() => onNavigate('workbench')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-base shadow-lg shadow-emerald-500/25 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#181A1C] hover:bg-black text-white font-semibold text-base shadow-sm transition-all"
               >
-                Try Live Workbench
+                Try live workbench
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
                 onClick={() => onOpenAuditModal('Free 10-Question Audit')}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-base transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white hover:bg-neutral-50 text-[#111315] border border-neutral-200 font-semibold text-base shadow-sm transition-all"
               >
-                <Sparkles className="w-4 h-4 text-emerald-400" />
-                Request Free 10-Q Audit
+                <Sparkles className="w-4 h-4 text-[#111315]" />
+                Request free 10-Q audit
               </button>
             </div>
           </div>
 
           {/* Trust & Framework Strip */}
-          <div className="mt-16 pt-10 border-t border-slate-800/70 text-center">
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">
-              Helping everyone from <strong className="text-slate-200">Seed startups</strong> to{' '}
-              <strong className="text-slate-200">Enterprise B2B teams</strong> pass vendor security reviews.
+          <div className="mt-16 pt-10 border-t border-neutral-200 text-center">
+            <p className="text-xs sm:text-sm text-[#5E6266] mb-6">
+              Helping everyone from <strong className="text-[#111315] font-semibold">Seed startups</strong> to{' '}
+              <strong className="text-[#111315] font-semibold">Enterprise B2B teams</strong> pass vendor security reviews.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-4xl mx-auto">
               {frameworks.map((fw) => (
                 <span
                   key={fw}
-                  className="px-3.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800 text-xs font-mono font-medium text-slate-300"
+                  className="px-3.5 py-1.5 rounded-lg bg-white border border-neutral-200 text-xs font-mono font-medium text-[#111315] shadow-sm"
                 >
                   {fw}
                 </span>
@@ -262,28 +261,28 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           </div>
 
           {/* Spotlight Card (Reducto Office SDK style) */}
-          <div className="mt-14 max-w-5xl mx-auto rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/95 to-emerald-950/30 border border-slate-800 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="mt-14 max-w-5xl mx-auto rounded-2xl bg-white border border-neutral-200 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
                 Introducing Attesto Workbench
               </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white">
+              <h3 className="text-xl sm:text-2xl font-bold text-[#111315]">
                 Ingest, cite, verify, and export .csv, .xlsx &amp; .pdf questionnaires
               </h3>
-              <p className="text-sm text-slate-400 mt-1.5 max-w-2xl">
+              <p className="text-sm text-[#5E6266] mt-1.5 max-w-2xl">
                 80% automated retrieval from your Policy Vault + 20% human GRC verification—without pulling engineers off product work.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
               <button
                 onClick={() => onNavigate('workbench')}
-                className="px-5 py-2.5 rounded-lg bg-white text-slate-950 hover:bg-slate-200 font-semibold text-sm transition-colors"
+                className="px-5 py-2.5 rounded-lg bg-[#181A1C] text-white hover:bg-black font-semibold text-sm transition-colors"
               >
                 Open Workbench
               </button>
               <button
                 onClick={() => onNavigate('playbook')}
-                className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium text-sm transition-colors"
+                className="px-4 py-2.5 rounded-lg bg-white hover:bg-neutral-50 text-[#111315] border border-neutral-200 font-medium text-sm transition-colors"
               >
                 View Playbook
               </button>
@@ -293,13 +292,13 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       </section>
 
       {/* Product Capabilities (Reducto Parse/Extract/Split/Edit style) */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
         <div className="max-w-3xl mb-12">
-          <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">Product</div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">Product</div>
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#111315] tracking-tight">
             Free your team from security spreadsheets.
           </h2>
-          <p className="mt-3 text-slate-400 text-base sm:text-lg">
+          <p className="mt-3 text-[#5E6266] text-base sm:text-lg">
             A structured, verifiable pipeline for every vendor assessment—combining AI speed with human compliance accountability.
           </p>
         </div>
@@ -316,38 +315,40 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                   onClick={() => setActiveCapability(key)}
                   className={`w-full text-left p-4 rounded-xl border transition-all ${
                     isActive
-                      ? 'bg-slate-900 border-emerald-500/50 shadow-lg shadow-emerald-500/5'
-                      : 'bg-slate-900/30 border-slate-800/80 hover:border-slate-700'
+                      ? 'bg-white border-[#111315] shadow-sm'
+                      : 'bg-white/60 border-neutral-200 hover:bg-white hover:border-neutral-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className={`font-semibold text-base ${isActive ? 'text-white' : 'text-slate-300'}`}>
+                    <span className={`font-semibold text-base ${isActive ? 'text-[#111315]' : 'text-[#5E6266]'}`}>
                       {item.label}
                     </span>
-                    <span className="text-[11px] font-mono text-emerald-400">{item.badge}</span>
+                    <span className={`text-[11px] font-mono ${isActive ? 'text-[#111315] font-semibold' : 'text-[#5E6266]'}`}>
+                      {item.badge}
+                    </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1 line-clamp-2">{item.title}</p>
+                  <p className="text-xs text-[#5E6266] mt-1 line-clamp-2">{item.title}</p>
                 </button>
               );
             })}
           </div>
 
-          {/* Right detail + code/terminal card */}
-          <div className="lg:col-span-7 rounded-2xl bg-slate-900/70 border border-slate-800 p-6 sm:p-8">
+          {/* Right detail + dark #111315 code/terminal card */}
+          <div className="lg:col-span-7 rounded-2xl bg-white border border-neutral-200 shadow-sm p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="w-10 h-10 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center text-[#111315]">
                 <ActiveCapIcon className="w-5 h-5" />
               </div>
               <div>
-                <div className="text-xs font-mono text-emerald-400">{activeCap.badge}</div>
-                <h3 className="text-xl font-bold text-white">{activeCap.title}</h3>
+                <div className="text-xs font-mono text-[#5E6266]">{activeCap.badge}</div>
+                <h3 className="text-xl font-bold text-[#111315]">{activeCap.title}</h3>
               </div>
             </div>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            <p className="text-sm sm:text-base text-[#5E6266] leading-relaxed mb-6">
               {activeCap.description}
             </p>
-            <div className="rounded-xl bg-[#05080F] border border-slate-800 p-4 font-mono text-xs text-emerald-300 whitespace-pre-wrap leading-relaxed">
-              <div className="flex items-center gap-2 text-slate-500 mb-2 pb-2 border-b border-slate-800/80">
+            <div className="rounded-xl bg-[#111315] border border-neutral-800 p-4 font-mono text-xs text-emerald-300 whitespace-pre-wrap leading-relaxed">
+              <div className="flex items-center gap-2 text-neutral-400 mb-2 pb-2 border-b border-neutral-800">
                 <Terminal className="w-3.5 h-3.5" />
                 <span>attesto-pipeline</span>
               </div>
@@ -356,7 +357,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             <div className="mt-6 flex items-center justify-between">
               <button
                 onClick={() => onNavigate('workbench')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 hover:text-emerald-300"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#111315] hover:text-black"
               >
                 Run this in the Live Workbench
                 <ArrowRight className="w-4 h-4" />
@@ -367,17 +368,17 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       </section>
 
       {/* Regional Use Cases (Reducto Industries Tabs style) */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-cyan-400 mb-2">
-              <Globe2 className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
+              <Globe2 className="w-3.5 h-3.5 text-[#111315]" />
               Use Cases
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#111315] tracking-tight">
               Powering fast-closing B2B teams worldwide.
             </h2>
-            <p className="mt-2 text-slate-400">
+            <p className="mt-2 text-[#5E6266]">
               Trusted across regions where compliance accuracy determines whether a deal closes.
             </p>
           </div>
@@ -388,8 +389,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                 onClick={() => setActiveRegionTab(code)}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
                   activeRegionTab === code
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700'
+                    ? 'bg-[#181A1C] text-white shadow-sm'
+                    : 'bg-white text-[#5E6266] border border-neutral-200 hover:border-neutral-300 hover:text-[#111315]'
                 }`}
               >
                 {regionUseCases[code].tab}
@@ -398,20 +399,20 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl bg-slate-900/60 border border-slate-800 p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 rounded-2xl bg-white border border-neutral-200 shadow-sm p-6 sm:p-8">
           <div className="lg:col-span-7">
-            <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">
+            <span className="text-xs font-mono text-[#5E6266] uppercase tracking-wider">
               {activeRegionTab} Region
             </span>
-            <h3 className="text-2xl font-bold text-white mt-1.5">{activeReg.title}</h3>
-            <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
+            <h3 className="text-2xl font-bold text-[#111315] mt-1.5">{activeReg.title}</h3>
+            <p className="text-sm sm:text-base text-[#5E6266] mt-3 leading-relaxed">
               {activeReg.description}
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
               {activeReg.frameworks.map((fw) => (
                 <span
                   key={fw}
-                  className="px-3 py-1 rounded-md bg-slate-950 border border-slate-800 text-xs font-mono text-slate-200"
+                  className="px-3 py-1 rounded-md bg-neutral-50 border border-neutral-200 text-xs font-mono text-[#111315]"
                 >
                   {fw}
                 </span>
@@ -420,7 +421,7 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             <div className="mt-6">
               <button
                 onClick={() => onOpenAuditModal(`Free 10-Q Audit (${activeRegionTab})`)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#181A1C] hover:bg-black text-white font-semibold text-sm transition-colors"
               >
                 Get started in {activeRegionTab}
                 <ArrowRight className="w-4 h-4" />
@@ -428,14 +429,14 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl bg-slate-950/90 border border-slate-800 p-6 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-xl bg-neutral-50 border border-neutral-200 p-6 flex flex-col justify-between">
             <div>
-              <Quote className="w-6 h-6 text-emerald-500/50 mb-3" />
-              <p className="text-sm sm:text-base text-slate-200 italic leading-relaxed">
+              <Quote className="w-6 h-6 text-neutral-300 mb-3" />
+              <p className="font-editorial text-xl sm:text-2xl text-[#111315] italic leading-snug">
                 "{activeReg.quote}"
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-slate-800/80 text-xs font-medium text-slate-400">
+            <div className="mt-5 pt-4 border-t border-neutral-200 text-xs font-medium text-[#5E6266]">
               {activeReg.author}
             </div>
           </div>
@@ -443,14 +444,14 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       </section>
 
       {/* How It Works + Big Metric (Reducto "Built to read the way humans do") */}
-      <section className="py-20 bg-slate-950/60 border-b border-slate-800/70">
+      <section className="py-20 bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
-              <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
                 How it works
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold text-[#111315] tracking-tight mb-8">
                 Built to review the way GRC leads do.
               </h2>
               <div className="space-y-6">
@@ -472,32 +473,32 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                   },
                 ].map((item) => (
                   <div key={item.step} className="flex gap-4">
-                    <span className="text-xs font-mono font-bold text-emerald-400 pt-1">{item.step}</span>
+                    <span className="text-xs font-mono font-bold text-[#111315] pt-1">{item.step}</span>
                     <div>
-                      <h3 className="text-lg font-semibold text-white">{item.title}</h3>
-                      <p className="text-sm text-slate-400 mt-1 leading-relaxed">{item.desc}</p>
+                      <h3 className="text-lg font-semibold text-[#111315]">{item.title}</h3>
+                      <p className="text-sm text-[#5E6266] mt-1 leading-relaxed">{item.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800 p-8 text-center">
-              <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+            <div className="lg:col-span-5 rounded-2xl bg-[#FAFAFA] border border-neutral-200 shadow-sm p-8 text-center">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
                 Turnaround &amp; Accuracy
               </div>
-              <div className="text-5xl sm:text-6xl font-extrabold text-white tracking-tight">24h</div>
-              <div className="text-sm font-medium text-emerald-400 mt-2">
+              <div className="text-5xl sm:text-6xl font-bold text-[#111315] tracking-tight">24h</div>
+              <div className="text-sm font-medium text-emerald-700 mt-2">
                 Guaranteed Enterprise SLA
               </div>
-              <div className="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-800 text-left">
+              <div className="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-neutral-200 text-left">
                 <div>
-                  <div className="text-2xl font-bold text-white">80%+</div>
-                  <div className="text-xs text-slate-400">Auto-cited from Policy Vault</div>
+                  <div className="text-2xl font-bold text-[#111315]">80%+</div>
+                  <div className="text-xs text-[#5E6266]">Auto-cited from Policy Vault</div>
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-white">100%</div>
-                  <div className="text-xs text-slate-400">Human GRC signed off</div>
+                  <div className="text-2xl font-bold text-[#111315]">100%</div>
+                  <div className="text-xs text-[#5E6266]">Human GRC signed off</div>
                 </div>
               </div>
             </div>
@@ -506,12 +507,12 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       </section>
 
       {/* All-in-one Features Grid */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-800/70">
+      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
             Features
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111315] tracking-tight">
             The all-in-one agentic due diligence desk.
           </h2>
         </div>
@@ -540,10 +541,10 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           ].map((f) => {
             const Icon = f.icon;
             return (
-              <div key={f.title} className="p-5 rounded-xl bg-slate-900/60 border border-slate-800">
-                <Icon className="w-5 h-5 text-emerald-400 mb-3" />
-                <h3 className="font-semibold text-white text-sm">{f.title}</h3>
-                <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">{f.desc}</p>
+              <div key={f.title} className="p-5 rounded-xl bg-white border border-neutral-200 shadow-sm">
+                <Icon className="w-5 h-5 text-[#111315] mb-3" />
+                <h3 className="font-semibold text-[#111315] text-sm">{f.title}</h3>
+                <p className="text-xs text-[#5E6266] mt-1.5 leading-relaxed">{f.desc}</p>
               </div>
             );
           })}
@@ -553,13 +554,13 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
       {/* Pricing */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#5E6266] mb-2">
             Pricing
           </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[#111315] tracking-tight">
             Start with a Free 10-Question Audit. Scale as deals close.
           </h2>
-          <p className="mt-3 text-slate-400">
+          <p className="mt-3 text-[#5E6266]">
             Cheaper than one missed enterprise deal. Zero long-term lock-in.
           </p>
         </div>
@@ -568,31 +569,31 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
           {tiers.map((tier) => (
             <div
               key={tier.name}
-              className={`rounded-2xl p-6 flex flex-col justify-between border ${
+              className={`rounded-2xl p-6 flex flex-col justify-between border bg-white ${
                 tier.highlighted
-                  ? 'bg-gradient-to-b from-emerald-500/10 to-slate-900/90 border-emerald-500/50 shadow-xl shadow-emerald-500/10'
-                  : 'bg-slate-900/60 border-slate-800'
+                  ? 'border-[#111315] ring-1 ring-[#111315] shadow-md'
+                  : 'border-neutral-200 shadow-sm'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-white">{tier.name}</h3>
+                  <h3 className="text-lg font-bold text-[#111315]">{tier.name}</h3>
                   {tier.highlighted && (
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#181A1C] text-white">
                       Most Popular
                     </span>
                   )}
                 </div>
                 <div className="mt-4 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-extrabold text-white">{tier.price}</span>
-                  <span className="text-xs text-slate-400">{tier.cadence}</span>
+                  <span className="text-3xl font-bold text-[#111315]">{tier.price}</span>
+                  <span className="text-xs text-[#5E6266]">{tier.cadence}</span>
                 </div>
-                <p className="mt-2.5 text-xs text-slate-400 leading-relaxed">{tier.tagline}</p>
+                <p className="mt-2.5 text-xs text-[#5E6266] leading-relaxed">{tier.tagline}</p>
 
-                <ul className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
+                <ul className="mt-6 space-y-2.5 border-t border-neutral-200 pt-5">
                   {tier.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2 text-xs text-slate-300">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                    <li key={feat} className="flex items-start gap-2 text-xs text-[#5E6266]">
+                      <Check className="w-3.5 h-3.5 text-[#111315] shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
                   ))}
@@ -603,8 +604,8 @@ export const LandingView: React.FC<LandingViewProps> = ({ onNavigate, onOpenAudi
                 onClick={() => onOpenAuditModal(tier.tierValue)}
                 className={`mt-7 w-full py-2.5 px-4 rounded-xl font-semibold text-xs transition-all ${
                   tier.highlighted
-                    ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/20'
-                    : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700'
+                    ? 'bg-[#181A1C] hover:bg-black text-white shadow-sm'
+                    : 'bg-white hover:bg-neutral-50 text-[#111315] border border-neutral-200'
                 }`}
               >
                 {tier.cta}

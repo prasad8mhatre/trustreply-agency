@@ -242,7 +242,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
   const statusBadge = (item: QuestionnaireItem) => {
     if (item.status === 'High Confidence') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
           <CheckCircle2 className="w-3 h-3" />
           High Confidence
         </span>
@@ -250,14 +250,14 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
     }
     if (item.status === 'Needs Review') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
           <AlertTriangle className="w-3 h-3" />
           Needs Review
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200">
         <XCircle className="w-3 h-3" />
         Gap Detected
       </span>
@@ -272,16 +272,16 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
         {/* Toast */}
         {toast && (
           <div
-            className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl border shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2 ${
+            className={`fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 ${
               toast.type === 'ok'
-                ? 'bg-slate-900 border-emerald-500/50 text-emerald-200'
-                : 'bg-slate-900 border-rose-500/50 text-rose-200'
+                ? 'bg-white border-emerald-200 text-emerald-700'
+                : 'bg-white border-rose-200 text-rose-700'
             }`}
           >
             {toast.type === 'ok' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              <AlertTriangle className="w-4 h-4 text-rose-700 shrink-0" />
             )}
             <span>{toast.msg}</span>
           </div>
@@ -291,29 +291,29 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <h1 className="text-2xl font-bold text-white tracking-tight">
+              <h1 className="text-2xl font-bold text-[#111315] tracking-tight">
                 Live Security Questionnaire Workbench
               </h1>
-              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-neutral-100 text-[#111315] border border-neutral-200">
                 BM25 Engine
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              80% deterministic policy retrieval + 20% human GRC review & sign-off.
+            <p className="text-xs sm:text-sm text-[#5E6266] mt-1">
+              80% deterministic policy retrieval + 20% human GRC review &amp; sign-off.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex bg-slate-900 border border-slate-800 rounded-xl p-1">
+            <div className="inline-flex bg-neutral-100 border border-neutral-200 rounded-xl p-1">
               <button
                 onClick={() => setActiveTab('questionnaire')}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 ${
                   activeTab === 'questionnaire'
-                    ? 'bg-slate-800 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-white text-[#111315] shadow-sm border border-neutral-200'
+                    : 'text-neutral-600 hover:text-[#111315]'
                 }`}
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                <ShieldCheck className="w-4 h-4 text-[#111315]" />
                 Questionnaire ({totalCount})
               </button>
               <button
@@ -323,11 +323,11 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                 }}
                 className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 ${
                   activeTab === 'vault'
-                    ? 'bg-slate-800 text-white'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-white text-[#111315] shadow-sm border border-neutral-200'
+                    : 'text-neutral-600 hover:text-[#111315]'
                 }`}
               >
-                <BookOpen className="w-4 h-4 text-cyan-400" />
+                <BookOpen className="w-4 h-4 text-[#111315]" />
                 Policy Vault ({policies.length})
               </button>
             </div>
@@ -337,58 +337,58 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                 setDraftSettings(apiSettings);
                 setShowSettingsModal(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs sm:text-sm text-slate-300 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 text-xs sm:text-sm text-[#111315] transition-colors"
               title="Configure optional OpenAI / OpenRouter API key"
             >
-              <Settings className="w-4 h-4 text-slate-400" />
+              <Settings className="w-4 h-4 text-neutral-600" />
               <span>LLM Key</span>
               {apiSettings.apiKey && (
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="w-2 h-2 rounded-full bg-emerald-600" />
               )}
             </button>
           </div>
         </div>
 
         {/* Progress & Metrics Card */}
-        <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-4">
+        <div className="p-5 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-4">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1 flex-1">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-300">
+                <span className="font-medium text-neutral-600">
                   GRC Sign-Off Progress:{' '}
-                  <span className="text-white font-semibold">
+                  <span className="text-[#111315] font-semibold">
                     {approvedCount} / {totalCount} Approved ({completionPct}%)
                   </span>
                 </span>
-                <span className="font-mono text-slate-400">Reviewer: {reviewerName}</span>
+                <span className="font-mono text-neutral-500">Reviewer: {reviewerName}</span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-neutral-100 border border-neutral-200 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300"
+                  className="h-full bg-[#181A1C] transition-all duration-300"
                   style={{ width: `${completionPct}%` }}
                 />
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
                 {highCount} High Conf
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/20">
+              <span className="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
                 {reviewCount} Review
               </span>
-              <span className="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-300 border border-rose-500/20">
+              <span className="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200">
                 {gapCount} Gaps
               </span>
             </div>
           </div>
 
           {/* Action Toolbar */}
-          <div className="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleRerunEngine}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold transition-colors"
               >
                 <Play className="w-3.5 h-3.5" />
                 Run Retrieval Engine
@@ -403,23 +403,23 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               />
               <button
                 onClick={() => csvInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-[#111315] text-xs font-medium transition-colors"
               >
-                <Upload className="w-3.5 h-3.5 text-cyan-400" />
+                <Upload className="w-3.5 h-3.5 text-neutral-600" />
                 Upload CSV
               </button>
 
               <button
                 onClick={() => setShowPasteModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-[#111315] text-xs font-medium transition-colors"
               >
-                <ClipboardPaste className="w-3.5 h-3.5 text-cyan-400" />
+                <ClipboardPaste className="w-3.5 h-3.5 text-neutral-600" />
                 Paste Questions
               </button>
 
               <button
                 onClick={handleApproveAllHigh}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-medium transition-colors"
               >
                 <Check className="w-3.5 h-3.5" />
                 Approve All High Conf
@@ -427,7 +427,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
 
               <button
                 onClick={handleResetDemo}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 text-xs font-medium transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-neutral-600 hover:text-[#111315] text-xs font-medium transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Reset Demo
@@ -437,14 +437,14 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
             <div className="flex items-center gap-2">
               <button
                 onClick={handleDownloadCSV}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-[#111315] text-xs font-semibold transition-colors"
               >
-                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
+                <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" />
                 Download CSV
               </button>
               <button
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold transition-colors"
               >
                 <Printer className="w-3.5 h-3.5" />
                 Sign-Off PDF
@@ -475,7 +475,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
           <div className="space-y-4">
             {/* Filter Tabs + Search */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-1.5 bg-slate-900/90 border border-slate-800 rounded-xl p-1">
+              <div className="flex flex-wrap items-center gap-1.5 bg-neutral-100 border border-neutral-200 rounded-xl p-1">
                 {(
                   [
                     { id: 'all', label: `All (${totalCount})` },
@@ -492,8 +492,8 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                     onClick={() => setFilterTab(tab.id)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       filterTab === tab.id
-                        ? 'bg-slate-800 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-white text-[#111315] shadow-sm border border-neutral-200'
+                        : 'text-neutral-600 hover:text-[#111315]'
                     }`}
                   >
                     {tab.label}
@@ -502,13 +502,13 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               </div>
 
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter questions or answers..."
-                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-neutral-200 text-xs sm:text-sm text-[#111315] placeholder-neutral-400 focus:outline-none focus:border-[#111315]"
                 />
               </div>
             </div>
@@ -518,27 +518,27 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               {filteredItems.map((item) => (
                 <div
                   key={item.id}
-                  className={`p-5 rounded-2xl border transition-all ${
+                  className={`p-5 rounded-2xl border bg-white shadow-sm transition-all ${
                     item.approved
-                      ? 'bg-slate-900/50 border-emerald-500/35'
-                      : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                      ? 'border-emerald-200 ring-1 ring-emerald-100'
+                      : 'border-neutral-200 hover:border-neutral-300'
                   }`}
                 >
                   {/* Top Metadata Row */}
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-950 text-cyan-300 border border-slate-800">
+                      <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-neutral-100 text-[#111315] border border-neutral-200">
                         {item.id}
                       </span>
-                      <span className="text-xs font-medium text-slate-300">{item.domain}</span>
+                      <span className="text-xs font-medium text-[#111315]">{item.domain}</span>
                       {item.frameworkRef && (
-                        <span className="text-[11px] font-mono text-slate-500">
+                        <span className="text-[11px] font-mono text-neutral-500">
                           [{item.frameworkRef}]
                         </span>
                       )}
                       {statusBadge(item)}
                       {item.llmEnhanced && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-violet-500/15 text-violet-300 border border-violet-500/30">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-violet-50 text-violet-700 border border-violet-200">
                           <Sparkles className="w-2.5 h-2.5" />
                           LLM Polished
                         </span>
@@ -547,17 +547,17 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
 
                     <div className="flex items-center gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-mono text-slate-400">
-                          Confidence: <strong className="text-white">{item.confidence}%</strong>
+                        <span className="text-[11px] font-mono text-neutral-600">
+                          Confidence: <strong className="text-[#111315]">{item.confidence}%</strong>
                         </span>
-                        <div className="w-16 h-1.5 rounded-full bg-slate-950 overflow-hidden">
+                        <div className="w-16 h-1.5 rounded-full bg-neutral-100 overflow-hidden">
                           <div
                             className={`h-full ${
                               item.confidence >= 72
-                                ? 'bg-emerald-400'
+                                ? 'bg-emerald-600'
                                 : item.confidence >= 44
-                                ? 'bg-amber-400'
-                                : 'bg-rose-400'
+                                ? 'bg-amber-500'
+                                : 'bg-rose-600'
                             }`}
                             style={{ width: `${item.confidence}%` }}
                           />
@@ -567,7 +567,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                   </div>
 
                   {/* Question */}
-                  <h3 className="text-sm sm:text-base font-semibold text-white mb-3 leading-snug">
+                  <h3 className="text-sm sm:text-base font-semibold text-[#111315] mb-3 leading-snug">
                     {item.question}
                   </h3>
 
@@ -577,30 +577,30 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                       rows={3}
                       value={item.draftAnswer}
                       onChange={(e) => handleAnswerEdit(item.id, e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 focus:border-emerald-500 text-xs sm:text-sm text-slate-200 leading-relaxed focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 focus:border-[#111315] focus:bg-white text-xs sm:text-sm text-[#111315] leading-relaxed focus:outline-none transition-colors"
                     />
                   </div>
 
                   {/* Citations + Actions Footer */}
-                  <div className="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div className="mt-3 pt-3 border-t border-neutral-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-slate-500 mr-1">Policy Citations:</span>
+                      <span className="text-[11px] text-neutral-500 mr-1">Policy Citations:</span>
                       {item.citations.length > 0 ? (
                         item.citations.map((cite) => (
                           <button
                             key={cite.policyId}
                             onClick={() => handleJumpToPolicy(cite.policyId)}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-[11px] text-cyan-300 transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-neutral-50 hover:bg-neutral-100 border border-neutral-200 text-[11px] text-[#111315] transition-colors"
                             title={`Inspect ${cite.policyTitle} in Policy Vault`}
                           >
-                            <BookOpen className="w-3 h-3" />
+                            <BookOpen className="w-3 h-3 text-neutral-600" />
                             <span>
                               {cite.policyTitle} ({cite.version})
                             </span>
                           </button>
                         ))
                       ) : (
-                        <span className="text-[11px] text-rose-400 font-mono">
+                        <span className="text-[11px] text-rose-700 font-mono">
                           No matching policy found in Vault
                         </span>
                       )}
@@ -610,12 +610,12 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                       <button
                         onClick={() => handleEnhanceLLM(item)}
                         disabled={enhancingId === item.id}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-neutral-50 border border-neutral-200 text-xs font-medium text-[#111315] transition-colors disabled:opacity-60"
                       >
                         {enhancingId === item.id ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-400" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-violet-600" />
                         ) : (
-                          <Sparkles className="w-3.5 h-3.5 text-violet-400" />
+                          <Sparkles className="w-3.5 h-3.5 text-violet-600" />
                         )}
                         Enhance with LLM
                       </button>
@@ -624,8 +624,8 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                         onClick={() => handleToggleApprove(item.id)}
                         className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                           item.approved
-                            ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30'
-                            : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'
+                            ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                            : 'bg-[#181A1C] hover:bg-black text-white'
                         }`}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
@@ -637,7 +637,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               ))}
 
               {filteredItems.length === 0 && (
-                <div className="p-10 text-center rounded-2xl bg-slate-900/50 border border-slate-800 text-sm text-slate-400">
+                <div className="p-10 text-center rounded-2xl bg-white border border-neutral-200 text-sm text-neutral-600">
                   No questions match the current filter.
                 </div>
               )}
@@ -648,19 +648,19 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
 
       {/* Paste Questions Modal */}
       {showPasteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#0D1322] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Paste Custom Questions</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-white border border-neutral-200 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[#111315]">Paste Custom Questions</h3>
               <button
                 onClick={() => setShowPasteModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-neutral-400 hover:text-[#111315]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handlePasteSubmit} className="p-5 space-y-4">
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-600">
                 Paste one security question per line. The BM25 engine will immediately score them
                 against your Policy Vault.
               </p>
@@ -669,22 +669,22 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                 value={pasteText}
                 onChange={(e) => setPasteText(e.target.value)}
                 placeholder={`Do you encrypt customer data at rest with AES-256?\nWhat is your breach notification SLA under GDPR?\nAre annual penetration tests performed by an independent firm?`}
-                className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"
+                className="w-full px-3 py-2.5 rounded-xl bg-neutral-50 border border-neutral-200 text-xs sm:text-sm text-[#111315] placeholder-neutral-400 focus:outline-none focus:border-[#111315]"
                 required
               />
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowPasteModal(false)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 text-xs text-slate-300"
+                  className="px-4 py-2 rounded-lg bg-white border border-neutral-200 text-xs text-[#111315] hover:bg-neutral-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                  className="px-4 py-2 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold"
                 >
-                  Import & Run Engine
+                  Import &amp; Run Engine
                 </button>
               </div>
             </form>
@@ -694,13 +694,13 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
 
       {/* API Settings Modal */}
       {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#0D1322] border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Workbench & LLM Settings</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-white border border-neutral-200 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 border-b border-neutral-200 bg-neutral-50 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-[#111315]">Workbench &amp; LLM Settings</h3>
               <button
                 onClick={() => setShowSettingsModal(false)}
-                className="text-slate-400 hover:text-white"
+                className="text-neutral-400 hover:text-[#111315]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -715,17 +715,17 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               className="p-5 space-y-4"
             >
               <div>
-                <label className="block text-xs text-slate-400 mb-1">GRC Reviewer Name</label>
+                <label className="block text-xs text-neutral-600 mb-1">GRC Reviewer Name</label>
                 <input
                   type="text"
                   value={reviewerName}
                   onChange={(e) => setReviewerName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-[#111315] focus:outline-none focus:border-[#111315]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">
+                <label className="block text-xs text-neutral-600 mb-1">
                   Optional LLM Provider (BYOK in localStorage)
                 </label>
                 <select
@@ -738,7 +738,7 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                         e.target.value === 'openrouter' ? 'openai/gpt-4o-mini' : 'gpt-4o-mini',
                     })
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-[#111315] focus:outline-none focus:border-[#111315]"
                 >
                   <option value="openai">OpenAI</option>
                   <option value="openrouter">OpenRouter</option>
@@ -746,26 +746,26 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">Model ID</label>
+                <label className="block text-xs text-neutral-600 mb-1">Model ID</label>
                 <input
                   type="text"
                   value={draftSettings.model}
                   onChange={(e) => setDraftSettings({ ...draftSettings, model: e.target.value })}
                   placeholder="gpt-4o-mini"
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-[#111315] font-mono focus:outline-none focus:border-[#111315]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs text-slate-400 mb-1">API Key</label>
+                <label className="block text-xs text-neutral-600 mb-1">API Key</label>
                 <input
                   type="password"
                   value={draftSettings.apiKey}
                   onChange={(e) => setDraftSettings({ ...draftSettings, apiKey: e.target.value })}
                   placeholder="sk-..."
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-sm text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-lg bg-neutral-50 border border-neutral-200 text-sm text-[#111315] font-mono focus:outline-none focus:border-[#111315]"
                 />
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-neutral-500 mt-1">
                   Stored locally in your browser only. Never sent to any Attesto server.
                 </p>
               </div>
@@ -774,13 +774,13 @@ export const WorkbenchView: React.FC<WorkbenchViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowSettingsModal(false)}
-                  className="px-4 py-2 rounded-lg bg-slate-800 text-xs text-slate-300"
+                  className="px-4 py-2 rounded-lg bg-white border border-neutral-200 text-xs text-[#111315] hover:bg-neutral-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold"
+                  className="px-4 py-2 rounded-lg bg-[#181A1C] hover:bg-black text-white text-xs font-semibold"
                 >
                   Save Settings
                 </button>

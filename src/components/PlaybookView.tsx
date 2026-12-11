@@ -81,13 +81,13 @@ export const PlaybookView: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#5E6266]">
             Zero-to-One Agency Execution
           </span>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-white tracking-tight">
-            14-Day GTM Playbook & Deal-Velocity ROI
+          <h1 className="mt-1 text-2xl sm:text-3xl font-bold text-[#111315] tracking-tight">
+            14-Day GTM Playbook &amp; Deal-Velocity ROI
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-[#5E6266] mt-1">
             Step-by-step sprint to land Customer #1, proven outbound scripts, and interactive ROI
             modeling for buyer calls.
           </p>
@@ -95,7 +95,7 @@ export const PlaybookView: React.FC = () => {
 
         <button
           onClick={() => setCompletedIds([])}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-400 hover:text-slate-200 transition-colors self-start"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-neutral-50 border border-neutral-200 text-xs text-neutral-600 hover:text-[#111315] transition-colors self-start"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Reset Checklist
@@ -105,15 +105,15 @@ export const PlaybookView: React.FC = () => {
       {/* Top Grid: ROI Calculator + Outreach Scripts */}
       <div className="grid lg:grid-cols-12 gap-6">
         {/* ROI Calculator */}
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-5">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                <Calculator className="w-4 h-4 text-emerald-400" />
+              <div className="w-9 h-9 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center">
+                <Calculator className="w-4 h-4 text-[#111315]" />
               </div>
               <div>
-                <h2 className="text-base font-semibold text-white">Deal-Velocity ROI Calculator</h2>
-                <p className="text-xs text-slate-400">Benchmarked against $1,800/mo Growth Retainer</p>
+                <h2 className="text-base font-semibold text-[#111315]">Deal-Velocity ROI Calculator</h2>
+                <p className="text-xs text-[#5E6266]">Benchmarked against $1,800/mo Growth Retainer</p>
               </div>
             </div>
           </div>
@@ -121,8 +121,8 @@ export const PlaybookView: React.FC = () => {
           <div className="space-y-4">
             <div>
               <div className="flex justify-between text-xs mb-1">
-                <span className="text-slate-300">Average Enterprise Deal ACV</span>
-                <span className="font-mono text-white font-semibold">
+                <span className="text-neutral-600">Average Enterprise Deal ACV</span>
+                <span className="font-mono text-[#111315] font-semibold">
                   ${avgAcv.toLocaleString()}
                 </span>
               </div>
@@ -133,15 +133,15 @@ export const PlaybookView: React.FC = () => {
                 step={5000}
                 value={avgAcv}
                 onChange={(e) => setAvgAcv(Number(e.target.value))}
-                className="w-full accent-emerald-500"
+                className="w-full accent-[#181A1C]"
               />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300">Questionnaires / Quarter</span>
-                  <span className="font-mono text-white font-semibold">{questsPerQuarter}</span>
+                  <span className="text-neutral-600">Questionnaires / Quarter</span>
+                  <span className="font-mono text-[#111315] font-semibold">{questsPerQuarter}</span>
                 </div>
                 <input
                   type="range"
@@ -150,13 +150,13 @@ export const PlaybookView: React.FC = () => {
                   step={1}
                   value={questsPerQuarter}
                   onChange={(e) => setQuestsPerQuarter(Number(e.target.value))}
-                  className="w-full accent-emerald-500"
+                  className="w-full accent-[#181A1C]"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300">Eng Hours / Questionnaire</span>
-                  <span className="font-mono text-white font-semibold">{engHoursPerQuest}h</span>
+                  <span className="text-neutral-600">Eng Hours / Questionnaire</span>
+                  <span className="font-mono text-[#111315] font-semibold">{engHoursPerQuest}h</span>
                 </div>
                 <input
                   type="range"
@@ -165,7 +165,7 @@ export const PlaybookView: React.FC = () => {
                   step={1}
                   value={engHoursPerQuest}
                   onChange={(e) => setEngHoursPerQuest(Number(e.target.value))}
-                  className="w-full accent-emerald-500"
+                  className="w-full accent-[#181A1C]"
                 />
               </div>
             </div>
@@ -173,8 +173,8 @@ export const PlaybookView: React.FC = () => {
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300">Loaded Eng Hourly Rate</span>
-                  <span className="font-mono text-white font-semibold">${engHourlyRate}/hr</span>
+                  <span className="text-neutral-600">Loaded Eng Hourly Rate</span>
+                  <span className="font-mono text-[#111315] font-semibold">${engHourlyRate}/hr</span>
                 </div>
                 <input
                   type="range"
@@ -183,13 +183,13 @@ export const PlaybookView: React.FC = () => {
                   step={5}
                   value={engHourlyRate}
                   onChange={(e) => setEngHourlyRate(Number(e.target.value))}
-                  className="w-full accent-emerald-500"
+                  className="w-full accent-[#181A1C]"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-300">Current Turnaround Delay</span>
-                  <span className="font-mono text-white font-semibold">{dealDelayDays} days</span>
+                  <span className="text-neutral-600">Current Turnaround Delay</span>
+                  <span className="font-mono text-[#111315] font-semibold">{dealDelayDays} days</span>
                 </div>
                 <input
                   type="range"
@@ -198,53 +198,53 @@ export const PlaybookView: React.FC = () => {
                   step={1}
                   value={dealDelayDays}
                   onChange={(e) => setDealDelayDays(Number(e.target.value))}
-                  className="w-full accent-emerald-500"
+                  className="w-full accent-[#181A1C]"
                 />
               </div>
             </div>
           </div>
 
           {/* Outputs */}
-          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800">
-            <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <Clock className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-neutral-200">
+            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div className="flex items-center gap-1.5 text-[11px] text-neutral-600">
+                <Clock className="w-3.5 h-3.5 text-[#111315]" />
                 Eng Hours Reclaimed / Yr
               </div>
-              <p className="mt-1 text-xl font-bold text-white font-mono">
+              <p className="mt-1 text-xl font-bold text-[#111315] font-mono">
                 {engHoursSavedPerYear.toLocaleString()} hrs
               </p>
-              <p className="text-[11px] text-cyan-400 mt-0.5">
+              <p className="text-[11px] text-neutral-600 mt-0.5">
                 {totalDealDaysSaved} deal-days accelerated
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
+            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div className="flex items-center gap-1.5 text-[11px] text-neutral-600">
+                <DollarSign className="w-3.5 h-3.5 text-emerald-700" />
                 Gross Eng Cost Saved / Yr
               </div>
-              <p className="mt-1 text-xl font-bold text-emerald-400 font-mono">
+              <p className="mt-1 text-xl font-bold text-emerald-700 font-mono">
                 ${engCostSaved.toLocaleString()}
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-neutral-600 mt-0.5">
                 Net: {netSavings >= 0 ? `+$${netSavings.toLocaleString()}` : `-$${Math.abs(netSavings).toLocaleString()}`}
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800">
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
-                <TrendingUp className="w-3.5 h-3.5 text-amber-400" />
+            <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200">
+              <div className="flex items-center gap-1.5 text-[11px] text-neutral-600">
+                <TrendingUp className="w-3.5 h-3.5 text-amber-700" />
                 Pipeline Unblocked / Qtr
               </div>
-              <p className="mt-1 text-xl font-bold text-white font-mono">
+              <p className="mt-1 text-xl font-bold text-[#111315] font-mono">
                 ${quarterlyArrAccelerated.toLocaleString()}
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
-              <div className="text-[11px] text-emerald-300">Eng-Only ROI Multiple</div>
-              <p className="mt-1 text-2xl font-extrabold text-emerald-400 font-mono">
+            <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div className="text-[11px] text-emerald-700 font-medium">Eng-Only ROI Multiple</div>
+              <p className="mt-1 text-2xl font-bold text-emerald-700 font-mono">
                 {roiMultiple}x
               </p>
             </div>
@@ -252,11 +252,11 @@ export const PlaybookView: React.FC = () => {
         </div>
 
         {/* Outreach Templates */}
-        <div className="lg:col-span-6 p-6 rounded-2xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between space-y-4">
+        <div className="lg:col-span-6 p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm flex flex-col justify-between space-y-4">
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold text-white">Copy-Ready Outreach Scripts</h2>
-              <div className="flex bg-slate-950 border border-slate-800 rounded-xl p-1 gap-1">
+              <h2 className="text-base font-semibold text-[#111315]">Copy-Ready Outreach Scripts</h2>
+              <div className="flex bg-neutral-100 border border-neutral-200 rounded-xl p-1 gap-1">
                 {[
                   { id: 'email' as const, label: 'Cold Email', icon: <Mail className="w-3.5 h-3.5" /> },
                   {
@@ -275,8 +275,8 @@ export const PlaybookView: React.FC = () => {
                     onClick={() => setActiveTemplateId(tab.id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                       activeTemplateId === tab.id
-                        ? 'bg-slate-800 text-white'
-                        : 'text-slate-400 hover:text-slate-200'
+                        ? 'bg-white text-[#111315] shadow-sm border border-neutral-200'
+                        : 'text-neutral-600 hover:text-[#111315]'
                     }`}
                   >
                     {tab.icon}
@@ -286,20 +286,20 @@ export const PlaybookView: React.FC = () => {
               </div>
             </div>
 
-            <div className="text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs text-neutral-600 flex flex-wrap items-center justify-between gap-2">
               <span>
-                Target Persona: <strong className="text-slate-200">{activeTemplate.targetPersona}</strong>
+                Target Persona: <strong className="text-[#111315]">{activeTemplate.targetPersona}</strong>
               </span>
             </div>
 
             {activeTemplate.subject && (
-              <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs">
-                <span className="text-slate-500 mr-2">Subject:</span>
-                <span className="text-emerald-300 font-medium">{activeTemplate.subject}</span>
+              <div className="p-2.5 rounded-lg bg-neutral-50 border border-neutral-200 text-xs">
+                <span className="text-neutral-500 mr-2">Subject:</span>
+                <span className="text-[#111315] font-medium">{activeTemplate.subject}</span>
               </div>
             )}
 
-            <pre className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 font-sans whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
+            <pre className="p-4 rounded-xl bg-neutral-50 border border-neutral-200 text-xs text-[#111315] font-sans whitespace-pre-wrap leading-relaxed max-h-72 overflow-y-auto">
               {activeTemplate.body}
             </pre>
           </div>
@@ -313,7 +313,7 @@ export const PlaybookView: React.FC = () => {
                 activeTemplate.id
               )
             }
-            className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
+            className="w-full py-2.5 px-4 rounded-xl bg-[#181A1C] hover:bg-black text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
           >
             {copiedId === activeTemplate.id ? (
               <>
@@ -331,19 +331,19 @@ export const PlaybookView: React.FC = () => {
       </div>
 
       {/* 14-Day Checklist */}
-      <div className="p-6 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-5">
+      <div className="p-6 rounded-2xl bg-white border border-neutral-200 shadow-sm space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-lg font-bold text-white">
+            <h2 className="text-lg font-bold text-[#111315]">
               14-Day Sprint to Customer #1 (Persisted Locally)
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#5E6266] mt-0.5">
               {completedIds.length} of {PLAYBOOK_TASKS.length} milestones completed ({progressPct}%)
             </p>
           </div>
-          <div className="w-full sm:w-64 h-2.5 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+          <div className="w-full sm:w-64 h-2.5 rounded-full bg-neutral-100 border border-neutral-200 overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300"
+              className="h-full bg-[#181A1C] transition-all duration-300"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -358,37 +358,37 @@ export const PlaybookView: React.FC = () => {
                 onClick={() => toggleTask(task.id)}
                 className={`text-left p-4 rounded-xl border transition-all flex items-start gap-3 ${
                   done
-                    ? 'bg-emerald-500/[0.06] border-emerald-500/35'
-                    : 'bg-slate-950/70 border-slate-800 hover:border-slate-700'
+                    ? 'bg-emerald-50/70 border-emerald-200'
+                    : 'bg-neutral-50/60 border-neutral-200 hover:bg-white hover:border-neutral-300'
                 }`}
               >
                 <div className="mt-0.5 shrink-0">
                   {done ? (
-                    <CheckSquare className="w-5 h-5 text-emerald-400" />
+                    <CheckSquare className="w-5 h-5 text-emerald-700" />
                   ) : (
-                    <Square className="w-5 h-5 text-slate-500" />
+                    <Square className="w-5 h-5 text-neutral-400" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">
+                      <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-white text-[#111315] border border-neutral-200">
                         {task.day}
                       </span>
-                      <span className="text-[11px] text-slate-500">{task.phase}</span>
+                      <span className="text-[11px] text-neutral-500">{task.phase}</span>
                     </div>
-                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
                       {task.metric}
                     </span>
                   </div>
                   <h3
                     className={`mt-1.5 text-sm font-semibold ${
-                      done ? 'text-slate-300 line-through' : 'text-white'
+                      done ? 'text-neutral-500 line-through' : 'text-[#111315]'
                     }`}
                   >
                     {task.title}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-400 leading-relaxed">{task.detail}</p>
+                  <p className="mt-1 text-xs text-neutral-600 leading-relaxed">{task.detail}</p>
                 </div>
               </button>
             );
